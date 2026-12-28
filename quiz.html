@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>马来西亚华文独中 高中 Python 基础课｜综合挑战（50题）</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --code-bg: #0f172a;
+      --code-text: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      padding: 24px 20px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.18);
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.05s;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-secondary {
+      background-color: #475569;
+    }
+
+    .btn-secondary:hover {
+      background-color: #334155;
+    }
+
+    .info-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .progress-wrap {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .alert-box {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+    }
+
+    .alert-warning {
+      background-color: var(--warning-bg);
+      color: var(--warning);
+      border-color: #fcd34d;
+    }
+
+    .alert-danger {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+      border-color: #fca5a5;
+    }
+
+    .q-card {
+      scroll-margin-top: 90px;
+    }
+
+    .q-card.unanswered {
+      border: 2px solid #ef4444;
+      background-color: #fffafa;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+    }
+
+    .q-num {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+      font-weight: 400;
+      margin-bottom: 0;
+    }
+
+    .option-label:hover {
+      background-color: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.15);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Microsoft YaHei", monospace;
+      font-size: 0.94rem;
+    }
+
+    .score-box {
+      text-align: center;
+      padding: 24px 16px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    .score-value {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+      margin: 8px 0;
+    }
+
+    .review-item {
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid #fca5a5;
+      background-color: #fef2f2;
+      margin-bottom: 14px;
+    }
+
+    .review-item p {
+      margin-bottom: 6px;
+      font-size: 0.94rem;
+    }
+
+    .review-q {
+      font-weight: 700;
+      white-space: pre-wrap;
+    }
+
+    .explain-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border-left: 4px solid var(--primary);
+      border-radius: 4px;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .badge-ok {
+      display: inline-block;
+      background: var(--success-bg);
+      color: var(--success);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .badge-err {
+      display: inline-block;
+      background: var(--danger-bg);
+      color: var(--danger);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.82rem;
+      margin-top: 24px;
+      padding-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+      header h1 {
+        font-size: 1.2rem;
+      }
+      .card {
+        padding: 16px;
+      }
+      .score-value {
+        font-size: 2.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Python 基础课｜综合挑战（50题）</h1>
+      <p>马来西亚华文独中・高中电脑课｜涵盖 print、input、f-strings、if/elif/else、operation｜总分 100 分（四舍五入至整数）</p>
+    </header>
+
+    <!-- 开始画面 -->
+    <section id="start-screen" class="card">
+      <h2 style="margin-bottom: 10px; font-size: 1.2rem;">开始测验前，请先填写资料</h2>
+      <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 18px;">
+        本测验为离线单机版，不会上传任何资料。共 50 题四选一，每题等分。
+      </p>
+      <div id="start-error" class="alert-box alert-danger hidden">请完整填写「班级」与「学生代号」后再开始！</div>
+      <div class="form-group">
+        <label for="class-input">班级（例如：高二理1）</label>
+        <input type="text" id="class-input" placeholder="请输入班级" maxlength="20" />
+      </div>
+      <div class="form-group">
+        <label for="student-id-input">学生代号（例如：2026001 或学号）</label>
+        <input type="text" id="student-id-input" placeholder="请输入学生代号" maxlength="30" />
+      </div>
+      <button id="start-btn" class="btn btn-block" onclick="startQuiz()">开始答题</button>
+    </section>
+
+    <!-- 答题画面 -->
+    <section id="quiz-screen" class="hidden">
+      <div class="progress-wrap">
+        <div class="info-bar" style="margin-bottom: 6px;">
+          <span id="student-meta">班级：- ｜ 代号：-</span>
+          <span id="progress-label">已完成 0 / 50 题</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="unanswered-alert" class="alert-box alert-warning hidden"></div>
+
+      <div id="questions-container"></div>
+
+      <div class="card" style="text-align: center;">
+        <button class="btn btn-block" onclick="submitQuiz()">交卷并查看成绩</button>
+      </div>
+    </section>
+
+    <!-- 成绩与解析画面 -->
+    <section id="result-screen" class="card hidden">
+      <div class="score-box">
+        <div id="result-meta" style="color: var(--muted); font-size: 0.95rem;"></div>
+        <div id="score-display" class="score-value">0</div>
+        <div id="score-detail" style="font-weight: 600; color: var(--text);"></div>
+      </div>
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
+        <button class="btn" style="flex: 1;" onclick="retryQuiz()">重新挑战</button>
+        <button class="btn btn-secondary" style="flex: 1;" onclick="backToStart()">更改学生资料</button>
+      </div>
+
+      <h3 style="margin-bottom: 12px; font-size: 1.1rem;">错题回顾与解析</h3>
+      <div id="review-container"></div>
+    </section>
+
+    <footer>
+      离线互动测验 quiz.html ｜ 题库集中于脚本内的 QUESTION_BANK 阵列，可直接编辑扩展
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 可修改的题库阵列 (QUESTION_BANK)
+    // 每题格式：
+    //   q: 题干文字（支持 \n 换行）
+    //   options: 四个选项组成的阵列 [A, B, C, D]
+    //   answer: 正解索引 (0=A, 1=B, 2=C, 3=D)
+    //   explain: 解析文字
+    // =========================================================================
+    const QUESTION_BANK = [
+  {
+    "q": "学校食堂的早餐看板要用 Python 输出两行文字，第一行是“欢迎光临食堂”，第二行是“今日特餐：椰浆饭”。以下哪段程序能正确做到？",
+    "options": [
+      "print(\"欢迎光临食堂\\n今日特餐：椰浆饭\")",
+      "print(\"欢迎光临食堂/n今日特餐：椰浆饭\")",
+      "print(\"欢迎光临食堂\", \"今日特餐：椰浆饭\")",
+      "print(\"欢迎光临食堂\" + \"今日特餐：椰浆饭\")"
+    ],
+    "answer": 0,
+    "explain": "在 Python 字符串中，\\n 是换行转义字符，可以将文字分两行输出。/n 只会照原样打印斜杠和 n。"
+  },
+  {
+    "q": "执行以下代码后，屏幕会显示什么？\nprint(\"独中\", \"Python\", \"课\", sep=\"-\")",
+    "options": [
+      "独中 Python 课",
+      "独中-Python-课",
+      "独中Python课-",
+      "独中-Python-课-"
+    ],
+    "answer": 1,
+    "explain": "print() 的 sep 参数用于指定多个输出项之间的分隔符，默认是空格，这里改为 \"-\"。"
+  },
+  {
+    "q": "林老师想在打印学生签到状态时，不自动换行，让下一个 print 接在后面。以下哪段代码正确？",
+    "options": [
+      "print(\"林小明\", end=\"\"); print(\"已签到\")",
+      "print(\"林小明\", sep=\"\"); print(\"已签到\")",
+      "print(\"林小明\\n\"); print(\"已签到\")",
+      "print(\"林小明\", next=\"\"); print(\"已签到\")"
+    ],
+    "answer": 0,
+    "explain": "print() 默认在结尾加上换行符 (end=\"\\n\")。设置 end=\"\" 可取消自动换行，使两段输出接在同一行。"
+  },
+  {
+    "q": "校庆摊位要打印一排 10 个等号作为分隔线，哪段代码最简洁且正确？",
+    "options": [
+      "print(\"=\" + 10)",
+      "print(\"=\" * 10)",
+      "print(\"=\" ^ 10)",
+      "print(10 / \"=\")"
+    ],
+    "answer": 1,
+    "explain": "字符串与整数使用 * 运算表示重复该字符串指定次数，\"=\" * 10 会得到 \"==========\"。"
+  },
+  {
+    "q": "执行以下代码的结果是什么？\nprint(\"他说：\\\"今天要交作业\\\"\")",
+    "options": [
+      "他说：\\\"今天要交作业\\\"",
+      "他说：\"今天要交作业\"",
+      "SyntaxError 语法错误",
+      "他说：今天要交作业"
+    ],
+    "answer": 1,
+    "explain": "在双引号字符串内部使用 \\\" 可以转义双引号，使其作为普通字符输出。"
+  },
+  {
+    "q": "以下哪段代码在 Python 中会引发 SyntaxError（语法错误）？",
+    "options": [
+      "print(\"RM 5.50\")",
+      "print('巴生滨华')",
+      "print(\"高二电脑课')",
+      "print(123)"
+    ],
+    "answer": 2,
+    "explain": "字符串开头使用了双引号 \"，结尾却用了单引号 '，引号不匹配会导致 SyntaxError。"
+  },
+  {
+    "q": "执行以下代码，屏幕会输出什么？\nprint(\"A\", \"B\", sep=\", \", end=\"!\")\nprint(\"C\")",
+    "options": [
+      "A, B!C",
+      "A, B!\nC",
+      "A B!C",
+      "A, B, C!"
+    ],
+    "answer": 0,
+    "explain": "第一行 print 用 \", \" 分隔 A 和 B，结尾用 \"!\" 取代换行，因此第二行的 C 会紧接在 \"!\" 后面输出。"
+  },
+  {
+    "q": "若要在 Python 中打印路径 C:\\new_folder\\python.py 而不让 \\n 被当成换行符，以下哪种写法最合适？",
+    "options": [
+      "print(\"C:\\new_folder\\python.py\")",
+      "print(r\"C:\\new_folder\\python.py\")",
+      "print(\"C:/n/python.py\")",
+      "print(\"C:new_folderpython.py\")"
+    ],
+    "answer": 1,
+    "explain": "在字符串前加 r 表示原始字符串（raw string），反斜杠 \\ 会被当作普通字符处理，不会触发转义。"
+  },
+  {
+    "q": "执行以下代码会输出什么？\nprint(\"10\" + \"20\")",
+    "options": [
+      "30",
+      "1020",
+      "10 + 20",
+      "TypeError 错误"
+    ],
+    "answer": 1,
+    "explain": "\"10\" 和 \"20\" 都是字符串类型，加号 + 在字符串之间执行的是拼接操作，结果为 \"1020\"。"
+  },
+  {
+    "q": "在学校义卖会上，需要打印三行价目表，使用三引号的正确写法是？",
+    "options": [
+      "print(\"\"\"炒米粉 RM5\n叻沙 RM7\n拉茶 RM3\"\"\")",
+      "print(\"炒米粉 RM5\"\n\"叻沙 RM7\")",
+      "print(''炒米粉 RM5'')",
+      "print(\"炒米粉 RM5\" + /n + \"叻沙 RM7\")"
+    ],
+    "answer": 0,
+    "explain": "三引号（\"\"\"...\"\"\" 或 '''...'''）可以包含多行文本，直接按原样输出换行。"
+  },
+  {
+    "q": "无论用户在键盘输入什么内容，input() 函数返回的数据类型一定是？",
+    "options": [
+      "int（整数）",
+      "float（浮点数）",
+      "str（字符串）",
+      "根据输入自动决定"
+    ],
+    "answer": 2,
+    "explain": "在 Python 3 中，input() 永远返回字符串（str）。如果要做数学运算，必须用 int() 或 float() 转换。"
+  },
+  {
+    "q": "小明写了一段计算食堂午餐费的代码，但输入 8 后程序报错 TypeError：\nprice = input(\"输入午餐价格：\")\ntotal = price + 2\n请问该如何修改？",
+    "options": [
+      "price = int(input(\"输入午餐价格：\"))",
+      "total = price + \"2\"",
+      "print(price + 2)",
+      "price = str(input(\"输入午餐价格：\"))"
+    ],
+    "answer": 0,
+    "explain": "price 是字符串，不能直接与整数 2 相加。使用 int()（或 float()）将其转为数字后再相加。"
+  },
+  {
+    "q": "学生需要输入带有小数的体检体重（例如 56.8 kg），以下哪行代码最合适？",
+    "options": [
+      "weight = int(input(\"体重(kg)：\"))",
+      "weight = float(input(\"体重(kg)：\"))",
+      "weight = str(input(\"体重(kg)：\"))",
+      "weight = bool(input(\"体重(kg)：\"))"
+    ],
+    "answer": 1,
+    "explain": "体重可能包含小数，应使用 float() 转换；如果用 int(\"56.8\") 会引发 ValueError。"
+  },
+  {
+    "q": "执行以下代码，若用户输入 15，程序会输出什么？\nx = input(\"请输入数字：\")\nprint(x * 3)",
+    "options": [
+      "45",
+      "151515",
+      "15 15 15",
+      "TypeError 错误"
+    ],
+    "answer": 1,
+    "explain": "input() 返回字符串 \"15\"，字符串乘以整数 3 会重复三次，结果是 \"151515\"。"
+  },
+  {
+    "q": "用户输入成绩 \"85.5\"，执行 int(input(\"成绩：\")) 会发生什么？",
+    "options": [
+      "输出 85",
+      "四舍五入输出 86",
+      "报错 ValueError",
+      "输出 85.5"
+    ],
+    "answer": 2,
+    "explain": "int() 无法直接将包含小数点的字符串 \"85.5\" 转为整数，会引发 ValueError。需先 float() 再 int()。"
+  },
+  {
+    "q": "校园书局收银程序要求输入书本数量 qty，以下哪行代码能正确读取整数数量？",
+    "options": [
+      "qty = input(int(\"数量：\"))",
+      "qty = int(input(\"数量：\"))",
+      "int(qty) = input(\"数量：\")",
+      "qty = input(\"数量：\").int()"
+    ],
+    "answer": 1,
+    "explain": "正确写法是将 input() 的返回值包在 int() 里面：int(input(\"提示文字\"))。"
+  },
+  {
+    "q": "执行以下代码，若用户直接按回车键（什么都不输入），a 的值是什么？\na = input(\"请输入班级：\")",
+    "options": [
+      "None",
+      "0",
+      "\"\"（空字符串）",
+      "报错"
+    ],
+    "answer": 2,
+    "explain": "直接按回车键时，input() 会返回一个长度为 0 的空字符串 \"\"。"
+  },
+  {
+    "q": "若用户输入 RM12，而代码是 amount = float(input(\"金额：\"))，会出现什么结果？",
+    "options": [
+      "amount 等于 12.0",
+      "程序自动忽略 RM",
+      "引发 ValueError 错误",
+      "amount 等于 \"RM12\""
+    ],
+    "answer": 2,
+    "explain": "float() 只能转换纯数字形式的字符串，包含字母 \"RM\" 会导致 ValueError。"
+  },
+  {
+    "q": "为了避免用户输入姓名时前后多打了空格，通常会配合哪个字符串方法？",
+    "options": [
+      "name = input(\"姓名：\").strip()",
+      "name = input(\"姓名：\").clean()",
+      "name = input(\"姓名：\").remove()",
+      "name = input(\"姓名：\").cut()"
+    ],
+    "answer": 0,
+    "explain": ".strip() 可以去掉字符串开头和结尾的多余空白字符（空格、制表符等）。"
+  },
+  {
+    "q": "执行以下代码，若用户输入 3 和 4：\na = input()\nb = input()\nprint(int(a) + int(b))",
+    "options": [
+      "34",
+      "7",
+      "3 4",
+      "TypeError"
+    ],
+    "answer": 1,
+    "explain": "虽然 a 和 b 是字符串，但在 print 中分别用 int() 转为了整数 3 和 4，相加得到 7。"
+  },
+  {
+    "q": "已知 name = \"陈小华\"，score = 92，以下哪段 f-string 代码能正确输出“陈小华的成绩是 92 分”？",
+    "options": [
+      "print(f\"{name}的成绩是 {score} 分\")",
+      "print(\"{name}的成绩是 {score} 分\")",
+      "print(f\"(name)的成绩是 (score) 分\")",
+      "print(\"f{name}的成绩是 {score} 分\")"
+    ],
+    "answer": 0,
+    "explain": "f-string 必须在开引号前加上 f（或 F），并且用大括号 {} 包裹变量名。"
+  },
+  {
+    "q": "食堂一杯美禄价格为 price = 3.5，如何用 f-string 格式化为保留两位小数的 RM 3.50？",
+    "options": [
+      "f\"RM {price:.2f}\"",
+      "f\"RM {price:2f}\"",
+      "f\"RM {price:.2d}\"",
+      "f\"RM {price:round(2)}\""
+    ],
+    "answer": 0,
+    "explain": ":.2f 表示以浮点数（float）格式输出，并保留小数点后 2 位。"
+  },
+  {
+    "q": "执行以下代码，输出是什么？\na = 5\nb = 3\nprint(f\"{a} + {b} = {a + b}\")",
+    "options": [
+      "a + b = a + b",
+      "5 + 3 = 8",
+      "5 + 3 = 53",
+      "SyntaxError"
+    ],
+    "answer": 1,
+    "explain": "f-string 的大括号 {} 内可以直接写表达式，Python 会先计算 a + b 得到 8 再填入。"
+  },
+  {
+    "q": "已知义卖会总收入 total = 12345.6，使用 f\"RM {total:,.2f}\" 会输出什么？",
+    "options": [
+      "RM 12345.60",
+      "RM 12,345.60",
+      "RM 12.345,60",
+      "报错 ValueError"
+    ],
+    "answer": 1,
+    "explain": "逗号 , 加上 .2f 可以同时添加千位分隔符并保留两位小数，输出 RM 12,345.60。"
+  },
+  {
+    "q": "在 f-string 中，如果想直接输出大括号字符本身，例如 {Python}，应该怎么写？",
+    "options": [
+      "f\"\\{Python\\}\"",
+      "f\"{{Python}}\"",
+      "f\"{Python}\"",
+      "f\"[Python]\""
+    ],
+    "answer": 1,
+    "explain": "在 f-string 中，连续两个大括号 {{ 和 }} 会被转义并输出单个大括号 { 和 }。"
+  },
+  {
+    "q": "已知出勤率 rate = 0.875，哪段 f-string 代码会输出“87.5%”？",
+    "options": [
+      "f\"{rate:.1%}\"",
+      "f\"{rate:.1f}%\"",
+      "f\"{rate:1%}\"",
+      "f\"{rate*100}%\""
+    ],
+    "answer": 0,
+    "explain": ":.1% 会自动将小数乘以 100，保留 1 位小数并加上百分号 %。"
+  },
+  {
+    "q": "已知 num = 7，要将学生编号格式化为三位数补零的 \"007\"，应使用哪段 f-string？",
+    "options": [
+      "f\"{num:03d}\"",
+      "f\"{num:3d}\"",
+      "f\"{num:.3f}\"",
+      "f\"{num:003}\""
+    ],
+    "answer": 0,
+    "explain": ":03d 表示整数（d）至少占 3 位，不足部分在左侧用 0 填充。"
+  },
+  {
+    "q": "执行以下代码，输出结果是什么？\nitem = \"文具\"\nprint(f\"{item:<6}|\")",
+    "options": [
+      "文具    |",
+      "    文具|",
+      "  文具  |",
+      "文具|"
+    ],
+    "answer": 0,
+    "explain": ":<6 表示总宽度为 6 个字符且左对齐，右侧会补上 4 个空格。"
+  },
+  {
+    "q": "以下代码试图输出“总计 RM 15”，但运行时报错，原因是？\nprice = 15\nprint(f\"总计 RM {price.2f}\")",
+    "options": [
+      "少了冒号 :，应写成 {price:.2f}",
+      "price 必须是字符串",
+      "f 不能写在双引号前面",
+      "大括号里不能有数字 2"
+    ],
+    "answer": 0,
+    "explain": "f-string 的格式说明符必须以冒号 : 开头，正确写法是 {price:.2f}。"
+  },
+  {
+    "q": "已知 name = \"ali\"，执行 print(f\"{name.upper()}\") 会输出什么？",
+    "options": [
+      "ali",
+      "Ali",
+      "ALI",
+      "报错"
+    ],
+    "answer": 2,
+    "explain": "f-string 的大括号内可以调用字符串方法，upper() 会将所有字母转为大写。"
+  },
+  {
+    "q": "学校有 25 颗羽毛球，每筒装 6 颗。用 Python 计算“最多能装满几筒”和“剩下几颗”，应分别使用哪两个运算符？",
+    "options": [
+      "/ 和 %",
+      "// 和 %",
+      "// 和 /",
+      "% 和 **"
+    ],
+    "answer": 1,
+    "explain": "// 是整除（取商的整数部分，25 // 6 = 4），% 是取余数（25 % 6 = 1）。"
+  },
+  {
+    "q": "执行以下代码，屏幕会输出什么？\nprint(10 + 4 * 2 ** 2)",
+    "options": [
+      "56",
+      "26",
+      "784",
+      "36"
+    ],
+    "answer": 1,
+    "explain": "运算优先级为：幂运算 ** 最先 (2**2 = 4)，其次乘法 * (4*4 = 16)，最后加法 + (10+16 = 26)。"
+  },
+  {
+    "q": "在 Python 中，表达式 10 / 2 的结果以及数据类型分别是？",
+    "options": [
+      "5，int",
+      "5.0，float",
+      "5，float",
+      "5.0，str"
+    ],
+    "answer": 1,
+    "explain": "Python 3 中单斜杠除法 / 永远返回浮点数（float），所以 10 / 2 的结果是 5.0。"
+  },
+  {
+    "q": "已知钱包余额 balance = 20，小明买了一盘 RM 6.50 的炒饭。哪行代码等价于 balance = balance - 6.50？",
+    "options": [
+      "balance =- 6.50",
+      "balance -= 6.50",
+      "balance = -6.50",
+      "balance -- 6.50"
+    ],
+    "answer": 1,
+    "explain": "-= 是复合赋值运算符，表示将左侧变量减去右侧数值后再存回左侧变量。"
+  },
+  {
+    "q": "以下哪个表达式的结果是 True？",
+    "options": [
+      "15 % 4 == 2",
+      "7 // 2 == 3.5",
+      "3 != 3",
+      "10 >= 10"
+    ],
+    "answer": 3,
+    "explain": "10 >= 10 表示“10 大于或等于 10”，结果是 True。其余分别为 False（15%4=3、7//2=3、3!=3 为假）。"
+  },
+  {
+    "q": "独中运动会报名条件：年龄 age 在 13 到 18 岁之间（含 13 和 18）。正确的逻辑表达式是？",
+    "options": [
+      "age >= 13 and age <= 18",
+      "age >= 13 or age <= 18",
+      "age > 13 and age < 18",
+      "age == 13 and age == 18"
+    ],
+    "answer": 0,
+    "explain": "同时满足“大于等于 13”和“小于等于 18”必须使用逻辑与 and（也可简写为 13 <= age <= 18）。"
+  },
+  {
+    "q": "执行以下代码，结果是什么？\nprint(not (5 > 3 and 2 > 4))",
+    "options": [
+      "True",
+      "False",
+      "None",
+      "报错"
+    ],
+    "answer": 0,
+    "explain": "5 > 3 是 True，2 > 4 是 False；True and False 结果为 False；再经 not 取反得到 True。"
+  },
+  {
+    "q": "若要判断整数 n 是否为偶数（双数），正确的条件表达式是？",
+    "options": [
+      "n / 2 == 0",
+      "n // 2 == 0",
+      "n % 2 == 0",
+      "n % 2 == 1"
+    ],
+    "answer": 2,
+    "explain": "偶数除以 2 的余数一定是 0，因此用 n % 2 == 0 来判断。"
+  },
+  {
+    "q": "执行以下代码，变量 x 的最终值是多少？\nx = 2\nx **= 3\nx += 4",
+    "options": [
+      "10",
+      "12",
+      "14",
+      "64"
+    ],
+    "answer": 1,
+    "explain": "先计算 2 的 3 次方得到 8（x **= 3），再加 4 得到 12（x += 4）。"
+  },
+  {
+    "q": "在 Python 中，单个等号 = 和双等号 == 的区别是什么？",
+    "options": [
+      "完全相同",
+      "= 用于比较相等，== 用于赋值",
+      "= 用于赋值，== 用于比较是否相等",
+      "== 只能用于字符串比较"
+    ],
+    "answer": 2,
+    "explain": "= 是赋值运算符（把右边存到左边）；== 是比较运算符（判断两边的值是否相等）。"
+  },
+  {
+    "q": "在编写 if 语句时，Python 依靠什么来区分哪些代码属于这个条件分支？",
+    "options": [
+      "大括号 { }",
+      "圆括号 ( )",
+      "冒号 : 与缩进（通常是 4 个空格）",
+      "分号 ;"
+    ],
+    "answer": 2,
+    "explain": "Python 使用行尾冒号 : 和统一的代码缩进来界定代码块。"
+  },
+  {
+    "q": "执行以下代码，屏幕会输出什么？\nscore = 78\nif score >= 80:\n    print(\"A\")\nelif score >= 70:\n    print(\"B\")\nelif score >= 60:\n    print(\"C\")\nelse:\n    print(\"F\")",
+    "options": [
+      "A",
+      "B",
+      "B 和 C",
+      "F"
+    ],
+    "answer": 1,
+    "explain": "78 不满足 >= 80，但满足 >= 70，因此执行该分支输出 B，之后直接跳过剩余的 elif 和 else。"
+  },
+  {
+    "q": "学校电脑室门禁系统规定：只有“学生证有效 (valid == True)”且“不是午休时间 (lunch == False)”才能进入。以下哪个条件正确？",
+    "options": [
+      "if valid and not lunch:",
+      "if valid or not lunch:",
+      "if valid and lunch:",
+      "if not valid and lunch:"
+    ],
+    "answer": 0,
+    "explain": "valid 为 True 且 not lunch 为 True（即 lunch 为 False），两个条件同时满足才能进入。"
+  },
+  {
+    "q": "书局促销：消费满 RM 100 打 8 折，满 RM 50 打 9 折，其余原价。小明消费 RM 120，但以下程序只给了 9 折，错在哪里？\namount = 120\nif amount >= 50:\n    discount = 0.9\nelif amount >= 100:\n    discount = 0.8\nelse:\n    discount = 1.0",
+    "options": [
+      "应该把 amount >= 100 放在最前面判断",
+      "discount 应该用整数",
+      "else 后面漏了条件",
+      "不应该用 elif，要用两个 else"
+    ],
+    "answer": 0,
+    "explain": "因为 120 >= 50 为 True，程序进入第一个分支就结束了，永远不会检查下面的 elif。条件判断应从严格（大）到宽松（小）排列。"
+  },
+  {
+    "q": "执行以下代码，输出结果是什么？\nrm = 15\nif rm >= 20:\n    print(\"买套餐\")\nelse:\n    if rm >= 10:\n        print(\"买鸡饭\")\n    else:\n        print(\"买面包\")",
+    "options": [
+      "买套餐",
+      "买鸡饭",
+      "买面包",
+      "买鸡饭 和 买面包"
+    ],
+    "answer": 1,
+    "explain": "15 >= 20 为 False，进入 else 分支；内层判断 15 >= 10 为 True，因此输出“买鸡饭”。"
+  },
+  {
+    "q": "在同一个条件结构中，关于 if、elif 和 else 的使用规则，哪项说法正确？",
+    "options": [
+      "else 后面必须写条件表达式",
+      "一个 if 结构里最多只能有一个 elif",
+      "elif 可以有多个，但必须跟在 if 后面",
+      "可以单独写 else 而不需要 if"
+    ],
+    "answer": 2,
+    "explain": "一个条件结构以 if 开头，中间可以有 0 个或多个 elif，最后最多有一个不带条件的 else。"
+  },
+  {
+    "q": "以下代码想判断密码是否正确，但运行报错 SyntaxError，原因是？\npwd = input(\"密码：\")\nif pwd = \"pinhwa123\":\n    print(\"登入成功\")",
+    "options": [
+      "if 条件中应该用 == 而不是 =",
+      "字符串必须用单引号",
+      "print 前面不需要缩进",
+      "input() 不能存进 pwd"
+    ],
+    "answer": 0,
+    "explain": "在 if 条件中比较是否相等必须使用双等号 ==，单个等号 = 是赋值运算符，会导致语法错误。"
+  },
+  {
+    "q": "某同学在校园咖啡厅买了两杯饮料，代码计算如下：\ncups = 2\nprice = 4.5\ntotal = cups * price\nif total >= 10:\n    total -= 1\nprint(f\"应付：RM {total:.2f}\")\n屏幕最终输出什么？",
+    "options": [
+      "应付：RM 8.00",
+      "应付：RM 9.00",
+      "应付：RM 9.0",
+      "应付：RM 8.50"
+    ],
+    "answer": 1,
+    "explain": "total = 2 * 4.5 = 9.0，不满足 >= 10，所以不减 1。经 :.2f 格式化后输出“应付：RM 9.00”。"
+  },
+  {
+    "q": "执行以下代码，若用户输入 0：\nn = int(input(\"输入整数：\"))\nif n > 0:\n    print(\"正数\")\nelif n < 0:\n    print(\"负数\")\nelse:\n    print(\"零\")",
+    "options": [
+      "正数",
+      "负数",
+      "零",
+      "无输出"
+    ],
+    "answer": 2,
+    "explain": "0 既不大于 0 也不小于 0，因此落入 else 分支输出“零”。"
+  },
+  {
+    "q": "综合挑战：某停车场的收费规则是前 1 小时 RM 2，超过 1 小时的部分每小时 RM 1.50（按整数小时计费）。用户输入小时数 h = 4，以下哪段代码能算出正确费用 RM 6.50？",
+    "options": [
+      "fee = 2 + (h - 1) * 1.5 if h > 1 else 2",
+      "fee = 2 + h * 1.5",
+      "fee = (h - 1) * 1.5",
+      "fee = 2 * h - 1.5"
+    ],
+    "answer": 0,
+    "explain": "当 h = 4 (>1) 时，第 1 小时 RM 2，剩余 3 小时 × RM 1.50 = RM 4.50，合计 RM 6.50。"
+  }
+];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let studentClass = "";
+    let studentId = "";
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function startQuiz() {
+      const cls = document.getElementById("class-input").value.trim();
+      const sid = document.getElementById("student-id-input").value.trim();
+      const errBox = document.getElementById("start-error");
+
+      if (!cls || !sid) {
+        errBox.classList.remove("hidden");
+        return;
+      }
+      errBox.classList.add("hidden");
+      studentClass = cls;
+      studentId = sid;
+
+      document.getElementById("student-meta").textContent = `班级：${studentClass} ｜ 代号：${studentId}`;
+      document.getElementById("start-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
+      document.getElementById("unanswered-alert").classList.add("hidden");
+
+      renderQuestions();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questions-container");
+      container.innerHTML = "";
+
+      QUESTION_BANK.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "card q-card";
+        card.id = `q-card-${idx}`;
+
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.innerHTML = `<span class="q-num">第 ${idx + 1} 题</span>${escapeHtml(item.q)}`;
+        card.appendChild(title);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+
+        item.options.forEach((opt, oIdx) => {
+          const label = document.createElement("label");
+          label.className = "option-label";
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `q_${idx}`;
+          radio.value = String(oIdx);
+          radio.addEventListener("change", () => {
+            card.classList.remove("unanswered");
+            updateProgress();
+          });
+
+          const span = document.createElement("span");
+          span.className = "option-text";
+          span.innerHTML = `<strong>${LETTERS[oIdx]}.</strong> ${escapeHtml(opt)}`;
+
+          label.appendChild(radio);
+          label.appendChild(span);
+          optsDiv.appendChild(label);
+        });
+
+        card.appendChild(optsDiv);
+        container.appendChild(card);
+      });
+    }
+
+    function updateProgress() {
+      const total = QUESTION_BANK.length;
+      let answered = 0;
+      for (let i = 0; i < total; i++) {
+        if (document.querySelector(`input[name="q_${i}"]:checked`)) {
+          answered++;
+        }
+      }
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      document.getElementById("progress-label").textContent = `已完成 ${answered} / ${total} 题 (${pct}%)`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    function submitQuiz() {
+      const total = QUESTION_BANK.length;
+      const unanswered = [];
+
+      for (let i = 0; i < total; i++) {
+        const checked = document.querySelector(`input[name="q_${i}"]:checked`);
+        const card = document.getElementById(`q-card-${i}`);
+        if (!checked) {
+          unanswered.push(i + 1);
+          card.classList.add("unanswered");
+        } else {
+          card.classList.remove("unanswered");
+        }
+      }
+
+      const alertBox = document.getElementById("unanswered-alert");
+      if (unanswered.length > 0) {
+        alertBox.textContent = `还有 ${unanswered.length} 题未作答，题号：${unanswered.join("、")}。请补齐后再交卷！`;
+        alertBox.classList.remove("hidden");
+        const firstCard = document.getElementById(`q-card-${unanswered[0] - 1}`);
+        if (firstCard) {
+          firstCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return;
+      }
+      alertBox.classList.add("hidden");
+
+      let correctCount = 0;
+      const wrongList = [];
+
+      QUESTION_BANK.forEach((item, idx) => {
+        const checked = document.querySelector(`input[name="q_${idx}"]:checked`);
+        const userAns = Number(checked.value);
+        if (userAns === item.answer) {
+          correctCount++;
+        } else {
+          wrongList.push({
+            num: idx + 1,
+            q: item.q,
+            userChoice: `${LETTERS[userAns]}. ${item.options[userAns]}`,
+            correctChoice: `${LETTERS[item.answer]}. ${item.options[item.answer]}`,
+            explain: item.explain
+          });
+        }
+      });
+
+      const score = Math.round((correctCount / total) * 100);
+      document.getElementById("result-meta").textContent = `班级：${studentClass} ｜ 学生代号：${studentId}`;
+      document.getElementById("score-display").textContent = `${score} 分`;
+      document.getElementById("score-detail").textContent = `答对 ${correctCount} / ${total} 题（答错 ${wrongList.length} 题）`;
+
+      const reviewContainer = document.getElementById("review-container");
+      reviewContainer.innerHTML = "";
+      if (wrongList.length === 0) {
+        reviewContainer.innerHTML = `<div class="alert-box" style="background: var(--success-bg); color: var(--success); border-color: #86efac;">🎉 太厉害了！50 题全部答对，满分通关！</div>`;
+      } else {
+        wrongList.forEach(w => {
+          const div = document.createElement("div");
+          div.className = "review-item";
+          div.innerHTML = `
+            <p class="review-q">第 ${w.num} 题：${escapeHtml(w.q)}</p>
+            <p><span class="badge-err">你的答案</span> ${escapeHtml(w.userChoice)}</p>
+            <p><span class="badge-ok">正确答案</span> ${escapeHtml(w.correctChoice)}</p>
+            <div class="explain-box"><strong>解析：</strong>${escapeHtml(w.explain)}</div>
+          `;
+          reviewContainer.appendChild(div);
+        });
+      }
+
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function retryQuiz() {
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
+      document.getElementById("unanswered-alert").classList.add("hidden");
+      renderQuestions();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backToStart() {
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("start-screen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
