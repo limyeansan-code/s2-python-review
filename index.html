@@ -292,8 +292,71 @@ print(f"输出大括号：{{Python}}")`,
       },
       {
         id: 3,
-        shortTitle: "4. operation",
-        title: "单元四：operation 运算符与优先级",
+        shortTitle: "4. 大小写转换",
+        title: "单元四：字符串大小写转换 (upper / lower / title)",
+        quizRange: "补充进阶・输入与 f-string 常用",
+        summary: "在处理英文姓名、班级代号或用户输入时，统一大小写能避免比对错误，也能让输出更美观。",
+        concepts: [
+          {
+            heading: ".upper() 全部转大写",
+            desc: "将字符串里的所有英文字母变成大写。非常适合用在编号、班级代号或忽略大小写的比对。",
+            stuckPoint: "容易忘记方法后面的小括号 ()（写成 name.upper 会输出奇怪的内存地址文字）；而且它不会改变原来的变量。",
+            code: `stu_id = "s2026a"
+print(stu_id.upper())
+print(f"欢迎 {stu_id.upper()}")
+
+# 注意：原变量并没有被改变！
+print("原变量仍是：", stu_id)`,
+            output: `S2026A
+欢迎 S2026A
+原变量仍是： s2026a`
+          },
+          {
+            heading: ".lower() 全部转小写",
+            desc: "将所有英文字母变成小写。常用在检查用户输入的英文指令（例如 YES、Yes、yes 都当作 yes）。",
+            stuckPoint: "如果只判断 ans == \"yes\"，用户输入 \"YES\" 或 \"Yes\" 就会被误判为不同！必须先 .lower() 再比对。",
+            code: `ans = "YeS"
+print(ans.lower())
+
+# 实战：搭配 input().strip().lower() 忽略空格和大小写
+if ans.lower() == "yes":
+    print("确认报名成功！")`,
+            output: `yes
+确认报名成功！`
+          },
+          {
+            heading: ".title() 每个单词首字母大写",
+            desc: "将每个英文单词的第一个字母转成大写，其余字母转成小写，非常适合用来排版英文姓名。",
+            stuckPoint: "容易和 .upper() 搞混：.title() 只把每个单词的「第一个字母」大写，不是整句话都大写。",
+            code: `name = "tan chong wei"
+print(name.title())
+
+school = "HIN HUA high school"
+print(school.title())`,
+            output: `Tan Chong Wei
+Hin Hua High School`
+          }
+        ],
+        traps: [
+          "方法后面<strong>一定要加括号</strong> <code>()</code>，例如 <code>name.upper()</code>，不能写成 <code>name.upper</code>。",
+          "<code>.upper()</code> / <code>.lower()</code> / <code>.title()</code> 都<strong>不会直接修改原变量</strong>！如果想保存修改后的结果，必须重新赋值：<code>name = name.title()</code>。",
+          "对中文或数字使用这些方法不会报错，Python 只会转换其中的英文字母。"
+        ],
+        practice: {
+          q: "随堂快问：已知 name = \"lim mei ling\"，想在屏幕上输出 \"Lim Mei Ling\"，应该用哪段代码？",
+          options: [
+            "print(name.upper())",
+            "print(name.lower())",
+            "print(name.title())"
+          ],
+          answer: 2,
+          explain: ".title() 会将每个英文单词的首字母转为大写、其余字母转为小写。"
+        }
+      },
+      {
+        id: 4,
+        shortTitle: "5. operation",
+        title: "单元五：operation 运算符与优先级",
         quizRange: "对应测验 第 31–40 题",
         summary: "掌握算术、整除取余、复合赋值、比较与逻辑运算，看懂复杂算式的计算顺序。",
         concepts: [
@@ -358,9 +421,9 @@ True`
         }
       },
       {
-        id: 4,
-        shortTitle: "5. if/elif/else",
-        title: "单元五：if / elif / else 条件判断与综合应用",
+        id: 5,
+        shortTitle: "6. if/elif/else",
+        title: "单元六：if / elif / else 条件判断与综合应用",
         quizRange: "对应测验 第 41–50 题",
         summary: "让程序学会做决定！理解冒号与缩进、分支执行顺序以及校园计费综合题。",
         concepts: [
