@@ -145,16 +145,38 @@ print("""炒米粉 RM5
           "引号必须成对匹配，开头用双引号 <code>\"</code> 结尾却用单引号 <code>'</code> 会报错 <strong>SyntaxError</strong>。",
           "<code>\"=\" + 10</code> 会报错，字符串和数字不能直接用 <code>+</code> 相加。"
         ],
-        practice: {
-          q: "随堂快问：执行 print(\"独中\", \"义卖会\", sep=\"★\", end=\"!\") 后再执行 print(\"开始\")，会输出什么？",
-          options: [
-            "独中★义卖会!开始",
-            "独中★义卖会!\n开始",
-            "独中 义卖会!开始"
-          ],
-          answer: 0,
-          explain: "sep=\"★\" 把中间空格换成星星，end=\"!\" 取代了换行符，所以「开始」紧接在感叹号后面。"
-        }
+        practices: [
+          {
+            q: "执行 print(\"独中\", \"义卖会\", sep=\"★\", end=\"!\") 后再执行 print(\"开始\")，会输出什么？",
+            options: ["独中★义卖会!开始", "独中★义卖会!\\n开始", "独中 义卖会!开始"],
+            answer: 0,
+            explain: "sep=\"★\" 把中间空格换成星星，end=\"!\" 取代了换行符，所以「开始」紧接在感叹号后面。"
+          },
+          {
+            q: "要在屏幕上打印一排 8 个星号 ********，以下哪段代码正确？",
+            options: ["print(\"*\" + 8)", "print(\"*\" * 8)", "print(\"*\" ^ 8)"],
+            answer: 1,
+            explain: "字符串乘以整数表示重复打印该字符串指定次数。"
+          },
+          {
+            q: "想让“第一行”和“第二行”分两行显示，以下哪段代码正确？",
+            options: ["print(\"第一行/n第二行\")", "print(\"第一行\\n第二行\")", "print(\"第一行\", \"第二行\")"],
+            answer: 1,
+            explain: "反斜杠 \\n 才是换行转义字符，正斜杠 /n 只会照原样印出。"
+          },
+          {
+            q: "执行 print(\"5\" + \"5\") 会输出什么？",
+            options: ["10", "55", "报错 TypeError"],
+            answer: 1,
+            explain: "带引号的是字符串，+ 在字符串之间执行拼接，结果为 \"55\"。"
+          },
+          {
+            q: "以下哪段代码会引发 SyntaxError（语法错误）？",
+            options: ["print(\"RM 10.00\")", "print('高二理1')", "print(\"独中电脑课')"],
+            answer: 2,
+            explain: "字符串开头是双引号 \"，结尾却是单引号 '，引号不匹配会导致 SyntaxError。"
+          }
+        ]
       },
       {
         id: 1,
@@ -208,16 +230,38 @@ print("你好，" + name)`,
           "<code>float(\"RM12\")</code> 也会报错 <strong>ValueError</strong>！只能转换纯数字文字，不能带 <code>RM</code> 字母。",
           "如果用户什么都不打直接按回车，<code>input()</code> 会返回空字符串 <code>\"\"</code>。"
         ],
-        practice: {
-          q: "随堂快问：学生要输入体检身高（例如 168.5 cm），最合适的写法是？",
-          options: [
-            "h = int(input(\"身高：\"))",
-            "h = float(input(\"身高：\"))",
-            "h = input(float(\"身高：\"))"
-          ],
-          answer: 1,
-          explain: "身高可能包含小数，必须用 float()；而且要包在 input() 外面。"
-        }
+        practices: [
+          {
+            q: "学生要输入体检身高（例如 168.5 cm），最合适的写法是？",
+            options: ["h = int(input(\"身高：\"))", "h = float(input(\"身高：\"))", "h = input(float(\"身高：\"))"],
+            answer: 1,
+            explain: "身高可能包含小数，必须用 float()；而且要包在 input() 外面。"
+          },
+          {
+            q: "无论用户在键盘输入什么，input() 函数返回的数据类型一定是？",
+            options: ["int（整数）", "float（浮点数）", "str（字符串）"],
+            answer: 2,
+            explain: "Python 3 中 input() 永远返回字符串 (str)。"
+          },
+          {
+            q: "执行 x = input() 后用户输入 10，接着执行 print(x * 2) 会输出什么？",
+            options: ["20", "1010", "报错"],
+            answer: 1,
+            explain: "x 是字符串 \"10\"，乘以 2 会重复两次变成 \"1010\"。"
+          },
+          {
+            q: "用户输入 \"90.5\"，执行 int(input(\"分数：\")) 会发生什么？",
+            options: ["输出 90", "四舍五入输出 91", "报错 ValueError"],
+            answer: 2,
+            explain: "int() 无法直接将带小数点的字符串 \"90.5\" 转为整数。"
+          },
+          {
+            q: "想自动去掉用户输在名字前后的多余空格，应该用哪个方法？",
+            options: ["input(\"姓名：\").strip()", "input(\"姓名：\").clean()", "input(\"姓名：\").cut()"],
+            answer: 0,
+            explain: ".strip() 可以去掉字符串开头和结尾的多余空白字符。"
+          }
+        ]
       },
       {
         id: 2,
@@ -279,16 +323,38 @@ print(f"输出大括号：{{Python}}")`,
           "千万别漏掉格式说明符前面的冒号 <code>:</code>！<code>{price.2f}</code> 是错的，必须写成 <code>{price:.2f}</code>。",
           "忘记在开引号前面加 <code>f</code>，Python 会直接把 <code>{name}</code> 当成普通文字印出来。"
         ],
-        practice: {
-          q: "随堂快问：已知 total = 1500.5，使用 f\"RM {total:,.2f}\" 会输出什么？",
-          options: [
-            "RM 1500.50",
-            "RM 1,500.50",
-            "RM 1500.5"
-          ],
-          answer: 1,
-          explain: "逗号 , 加上 .2f 会同时加上千位分隔符并保留 2 位小数。"
-        }
+        practices: [
+          {
+            q: "已知 total = 1500.5，使用 f\"RM {total:,.2f}\" 会输出什么？",
+            options: ["RM 1500.50", "RM 1,500.50", "RM 1500.5"],
+            answer: 1,
+            explain: "逗号 , 加上 .2f 会同时加上千位分隔符并保留 2 位小数。"
+          },
+          {
+            q: "已知 price = 4.5，如何用 f-string 输出 RM 4.50？",
+            options: ["f\"RM {price:.2f}\"", "f\"RM {price.2f}\"", "f\"RM {price:2d}\""],
+            answer: 0,
+            explain: "格式说明符必须以冒号 : 开头，:.2f 表示保留 2 位小数。"
+          },
+          {
+            q: "已知 num = 5，想输出补零的三位数学号 \"005\"，应使用？",
+            options: ["f\"{num:03d}\"", "f\"{num:3d}\"", "f\"{num:.3f}\""],
+            answer: 0,
+            explain: ":03d 表示整数至少占 3 位，不足部分在左侧补 0。"
+          },
+          {
+            q: "已知 rate = 0.75，哪段代码会输出 \"75.0%\"？",
+            options: ["f\"{rate:.1%}\"", "f\"{rate:.1f}%\"", "f\"{rate*100}%\""],
+            answer: 0,
+            explain: ":.1% 会自动将小数乘以 100，保留 1 位小数并加上百分号 %。"
+          },
+          {
+            q: "在 f-string 中，想直接打印大括号 {Hi} 本身，应该怎么写？",
+            options: ["f\"\\{Hi\\}\"", "f\"{{Hi}}\"", "f\"{Hi}\""],
+            answer: 1,
+            explain: "f-string 里必须用连续两个大括号 {{ 和 }} 来输出单个大括号。"
+          }
+        ]
       },
       {
         id: 3,
@@ -342,16 +408,38 @@ Hin Hua High School`
           "<code>.upper()</code> / <code>.lower()</code> / <code>.title()</code> 都<strong>不会直接修改原变量</strong>！如果想保存修改后的结果，必须重新赋值：<code>name = name.title()</code>。",
           "对中文或数字使用这些方法不会报错，Python 只会转换其中的英文字母。"
         ],
-        practice: {
-          q: "随堂快问：已知 name = \"lim mei ling\"，想在屏幕上输出 \"Lim Mei Ling\"，应该用哪段代码？",
-          options: [
-            "print(name.upper())",
-            "print(name.lower())",
-            "print(name.title())"
-          ],
-          answer: 2,
-          explain: ".title() 会将每个英文单词的首字母转为大写、其余字母转为小写。"
-        }
+        practices: [
+          {
+            q: "已知 name = \"lim mei ling\"，想在屏幕上输出 \"Lim Mei Ling\"，应该用哪段代码？",
+            options: ["print(name.upper())", "print(name.lower())", "print(name.title())"],
+            answer: 2,
+            explain: ".title() 会将每个英文单词的首字母转为大写、其余字母转为小写。"
+          },
+          {
+            q: "已知 code = \"py2026\"，执行 print(code.upper()) 会输出什么？",
+            options: ["PY2026", "Py2026", "py2026"],
+            answer: 0,
+            explain: ".upper() 会将所有英文字母转成大写，数字保持不变。"
+          },
+          {
+            q: "执行以下两行代码后，屏幕会显示什么？\ns = \"HELLO\"\ns.lower()\nprint(s)",
+            options: ["hello", "HELLO", "Hello"],
+            answer: 1,
+            explain: ".lower() 不会直接修改原变量 s，必须写 s = s.lower() 才会保存结果。"
+          },
+          {
+            q: "判断用户输入的英文回复是否等于 \"yes\"（不管大小写），最稳妥的写法是？",
+            options: ["if ans == \"yes\":", "if ans.lower() == \"yes\":", "if ans.title() == \"yes\":"],
+            answer: 1,
+            explain: "先用 .lower() 统一转成小写，再和全小写的 \"yes\" 比对。"
+          },
+          {
+            q: "以下哪行代码因为漏掉关键符号而无法正常转换大小写？",
+            options: ["name.upper()", "name.lower()", "name.title"],
+            answer: 2,
+            explain: "调用字符串方法必须在名称后面加上小括号 ()，写成 name.title()。"
+          }
+        ]
       },
       {
         id: 4,
@@ -409,16 +497,38 @@ True`
           "<code>balance =- 6.50</code> 是错的（把 -6.5 存进去），正确写法是 <code>balance -= 6.50</code>。",
           "<code>10 / 2</code> 的结果是 <code>5.0</code>（float），不是整数 <code>5</code>。"
         ],
-        practice: {
-          q: "随堂快问：学校有 20 颗乒乓球，每盒装 6 颗，想算「剩下几颗」，应该用哪个表达式？",
-          options: [
-            "20 // 6",
-            "20 % 6",
-            "20 / 6"
-          ],
-          answer: 1,
-          explain: "% 是取余数运算符，20 % 6 的结果是 2（剩 2 颗）。"
-        }
+        practices: [
+          {
+            q: "学校有 20 颗乒乓球，每盒装 6 颗，想算「剩下几颗」，应该用哪个表达式？",
+            options: ["20 // 6", "20 % 6", "20 / 6"],
+            answer: 1,
+            explain: "% 是取余数运算符，20 % 6 的结果是 2（剩 2 颗）。"
+          },
+          {
+            q: "在 Python 中，表达式 10 / 2 的结果和类型是？",
+            options: ["5，int", "5.0，float", "5，float"],
+            answer: 1,
+            explain: "单斜杠除法 / 永远返回浮点数 (float)，所以结果是 5.0。"
+          },
+          {
+            q: "执行 print(2 + 3 * 2 ** 2) 会输出什么？",
+            options: ["14", "20", "38"],
+            answer: 0,
+            explain: "优先级：** 先算 (2**2=4)，再算乘法 (3*4=12)，最后加法 (2+12=14)。"
+          },
+          {
+            q: "哪行代码等价于 balance = balance - 5？",
+            options: ["balance =- 5", "balance -= 5", "balance -- 5"],
+            answer: 1,
+            explain: "-= 是复合赋值运算符；=- 5 只会把 -5 赋值给变量。"
+          },
+          {
+            q: "判断整数 n 是否为偶数（双数），正确的表达式是？",
+            options: ["n / 2 == 0", "n // 2 == 0", "n % 2 == 0"],
+            answer: 2,
+            explain: "偶数除以 2 的余数一定是 0，所以用 n % 2 == 0 判断。"
+          }
+        ]
       },
       {
         id: 5,
@@ -480,16 +590,38 @@ print(f"停车 {h} 小时，费用：RM {fee:.2f}")
           "<code>else:</code> 后面<strong>不能</strong>写条件表达式，也不能在没有 <code>if</code> 的情况下单独出现。",
           "如果把 <code>amount >= 50</code> 写在 <code>amount >= 100</code> 前面，消费 RM120 只会拿到 9 折！"
         ],
-        practice: {
-          q: "随堂快问：学生证有效 (valid) 且不是午休时间 (not lunch) 才能进电脑室，哪个条件正确？",
-          options: [
-            "if valid and not lunch:",
-            "if valid or not lunch:",
-            "if valid and lunch:"
-          ],
-          answer: 0,
-          explain: "必须同时满足两个条件，所以用 and；「不是午休」用 not lunch。"
-        }
+        practices: [
+          {
+            q: "学生证有效 (valid) 且不是午休时间 (not lunch) 才能进电脑室，哪个条件正确？",
+            options: ["if valid and not lunch:", "if valid or not lunch:", "if valid and lunch:"],
+            answer: 0,
+            explain: "必须同时满足两个条件，所以用 and；「不是午休」用 not lunch。"
+          },
+          {
+            q: "Python 依靠什么来区分哪些代码属于 if 条件分支？",
+            options: ["大括号 { }", "冒号 : 与缩进", "分号 ;"],
+            answer: 1,
+            explain: "Python 使用行尾冒号 : 和统一缩进（通常 4 个空格）界定代码块。"
+          },
+          {
+            q: "以下哪行 if 语句会导致 SyntaxError 语法错误？",
+            options: ["if x == 10:", "if x = 10:", "if x >= 10:"],
+            answer: 1,
+            explain: "比较是否相等必须使用双等号 ==，单个等号 = 是赋值运算符。"
+          },
+          {
+            q: "消费满 RM100 打 8 折，满 RM50 打 9 折，应该把哪个条件写在最前面？",
+            options: ["if amount >= 50:", "if amount >= 100:", "顺序没关系"],
+            answer: 1,
+            explain: "elif 一旦命中就会跳过后续分支，必须把高门槛（>=100）写在最前面。"
+          },
+          {
+            q: "关于 if / elif / else 的使用规则，哪项说法正确？",
+            options: ["else 后面必须写条件", "elif 可以有多个", "可以单独写 else 不用 if"],
+            answer: 1,
+            explain: "一个条件结构以 if 开头，中间可以有 0 个或多个 elif，最后最多有一个不带条件的 else。"
+          }
+        ]
       }
     ];
 
@@ -571,13 +703,24 @@ print(f"停车 {h} 小时，费用：RM {fee:.2f}")
 
       let trapsHtml = u.traps.map(t => `<li class="flex items-start gap-2"><span class="text-amber-600 font-bold">•</span><span>${t}</span></li>`).join("");
 
-      let optionsHtml = u.practice.options.map((opt, oIdx) => `
-        <button onclick="checkPractice(${oIdx}, ${u.practice.answer})"
-                id="prac-opt-${oIdx}"
-                class="w-full text-left px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-blue-50 hover:border-blue-400 transition code-font text-sm font-medium">
-          ${["A", "B", "C"][oIdx]}. ${escapeHtml(opt)}
-        </button>
-      `).join("");
+      let practicesHtml = u.practices.map((p, pIdx) => {
+        const opts = p.options.map((opt, oIdx) => `
+          <button onclick="checkPractice(${pIdx}, ${oIdx}, ${p.answer})"
+                  id="prac-${pIdx}-opt-${oIdx}"
+                  class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-blue-50 hover:border-blue-400 transition code-font text-sm font-medium">
+            ${["A", "B", "C"][oIdx]}. ${escapeHtml(opt)}
+          </button>
+        `).join("");
+        return `
+          <div class="bg-white rounded-xl p-4 border border-indigo-100 shadow-sm">
+            <p class="text-slate-800 font-semibold text-sm mb-2.5"><span class="text-indigo-600 font-bold mr-1">Q${pIdx + 1}.</span>${escapeHtml(p.q)}</p>
+            <div class="grid gap-2 sm:grid-cols-3 mb-2">
+              ${opts}
+            </div>
+            <div id="prac-feedback-${pIdx}" class="hidden text-sm rounded-lg p-3 mt-2"></div>
+          </div>
+        `;
+      }).join("");
 
       container.innerHTML = `
         <!-- 单元头部 -->
@@ -604,16 +747,13 @@ print(f"停车 {h} 小时，费用：RM {fee:.2f}")
 
         <!-- 随堂小试牛刀 -->
         <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5">
-          <h3 class="text-base font-bold text-indigo-900 mb-2">💡 随堂小试牛刀（点击选项立刻看答案）</h3>
-          <p class="text-slate-800 font-semibold text-sm mb-3">${escapeHtml(u.practice.q)}</p>
-          <div class="grid gap-2.5 sm:grid-cols-3 mb-3">
-            ${optionsHtml}
+          <h3 class="text-base font-bold text-indigo-900 mb-3">💡 随堂快问（共 5 题，点击选项立刻看答案）</h3>
+          <div class="space-y-4">
+            ${practicesHtml}
           </div>
-          <div id="prac-feedback" class="hidden text-sm rounded-xl p-3.5 mt-2"></div>
         </div>
       `;
 
-      // 更新底部按钮状态
       document.getElementById("unit-indicator").textContent = `${currentUnit + 1} / ${UNITS.length}`;
       document.getElementById("prev-btn").disabled = currentUnit === 0;
       document.getElementById("next-btn").disabled = currentUnit === UNITS.length - 1;
@@ -621,20 +761,22 @@ print(f"停车 {h} 小时，费用：RM {fee:.2f}")
 
     function toggleOutput(id, btn) {
       const el = document.getElementById(id);
-      if (el.classList.contains("opacity-0")) {
-        el.classList.remove("opacity-0");
+      if (el.classList.contains("hidden")) {
+        el.classList.remove("hidden");
         btn.textContent = "隐藏结果";
       } else {
-        el.classList.add("opacity-0");
+        el.classList.add("hidden");
         btn.textContent = "显示结果";
       }
     }
 
-    function checkPractice(selected, correct) {
+    function checkPractice(pIdx, selected, correct) {
       const u = UNITS[currentUnit];
-      const fb = document.getElementById("prac-feedback");
+      const p = u.practices[pIdx];
+      const fb = document.getElementById(`prac-feedback-${pIdx}`);
+      const letters = ["A", "B", "C"];
       [0, 1, 2].forEach(i => {
-        const b = document.getElementById(`prac-opt-${i}`);
+        const b = document.getElementById(`prac-${pIdx}-opt-${i}`);
         b.classList.remove("bg-emerald-100", "border-emerald-500", "text-emerald-900", "bg-red-100", "border-red-400", "text-red-900");
         if (i === correct) {
           b.classList.add("bg-emerald-100", "border-emerald-500", "text-emerald-900");
@@ -646,10 +788,20 @@ print(f"停车 {h} 小时，费用：RM {fee:.2f}")
       fb.classList.remove("hidden", "bg-emerald-100", "text-emerald-900", "bg-red-100", "text-red-900");
       if (selected === correct) {
         fb.classList.add("bg-emerald-100", "text-emerald-900");
-        fb.innerHTML = `<strong>✅ 答对了！</strong> ${escapeHtml(u.practice.explain)}`;
+        fb.innerHTML = `<strong>✅ 答对了！</strong> ${escapeHtml(p.explain)}`;
       } else {
         fb.classList.add("bg-red-100", "text-red-900");
-        fb.innerHTML = `<strong>❌ 再想想～</strong> ${escapeHtml(u.practice.explain)}`;
+        const wrongText = p.options[selected];
+        const rightText = p.options[correct];
+        const whyWrong = (p.wrongExplains && p.wrongExplains[selected])
+          ? p.wrongExplains[selected]
+          : `你选的「${letters[selected]}. ${wrongText}」不符合题意或运行结果有误。`;
+        fb.innerHTML = `
+          <div><strong>❌ 答错了！</strong></div>
+          <div class="mt-1"><strong>为什么错：</strong>${escapeHtml(whyWrong)}</div>
+          <div class="mt-1"><strong>正确答案：</strong>${letters[correct]}. ${escapeHtml(rightText)}</div>
+          <div class="mt-1"><strong>核心解析：</strong>${escapeHtml(p.explain)}</div>
+        `;
       }
     }
 
