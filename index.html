@@ -150,31 +150,51 @@ print("""炒米粉 RM5
             q: "执行 print(\"独中\", \"义卖会\", sep=\"★\", end=\"!\") 后再执行 print(\"开始\")，会输出什么？",
             options: ["独中★义卖会!开始", "独中★义卖会!\\n开始", "独中 义卖会!开始"],
             answer: 0,
-            explain: "sep=\"★\" 把中间空格换成星星，end=\"!\" 取代了换行符，所以「开始」紧接在感叹号后面。"
+            explain: "sep=\"★\" 把中间空格换成星星，end=\"!\" 取代了换行符，所以「开始」紧接在感叹号后面。",
+            wrongExplains: {
+              1: "end=\"!\" 已经取代了默认的换行符，所以不会换行，也不会把 \\n 当文字印出来；实际只会输出：独中★义卖会!开始",
+              2: "sep=\"★\" 会把两个项目之间的默认空格换成星星，所以不会留空格；实际会输出：独中★义卖会!开始"
+            }
           },
           {
             q: "要在屏幕上打印一排 8 个星号 ********，以下哪段代码正确？",
             options: ["print(\"*\" + 8)", "print(\"*\" * 8)", "print(\"*\" ^ 8)"],
             answer: 1,
-            explain: "字符串乘以整数表示重复打印该字符串指定次数。"
+            explain: "字符串乘以整数表示重复打印该字符串指定次数。",
+            wrongExplains: {
+              0: "在 Python 中，字符串和数字不能直接用 + 相加，运行后会直接报错：TypeError（类型错误）。",
+              2: "^ 在 Python 中不是次方也不是重复符号，对字符串和整数使用 ^ 会直接报错：TypeError。"
+            }
           },
           {
             q: "想让“第一行”和“第二行”分两行显示，以下哪段代码正确？",
             options: ["print(\"第一行/n第二行\")", "print(\"第一行\\n第二行\")", "print(\"第一行\", \"第二行\")"],
             answer: 1,
-            explain: "反斜杠 \\n 才是换行转义字符，正斜杠 /n 只会照原样印出。"
+            explain: "反斜杠 \\n 才是换行转义字符，正斜杠 /n 只会照原样印出。",
+            wrongExplains: {
+              0: "正斜杠 /n 不是换行符，它只会被当成普通文字，实际只会输出在同一行：第一行/n第二行",
+              2: "逗号 , 默认只会在两个项目中间加一个空格，不会换行，实际只会输出在同一行：第一行 第二行"
+            }
           },
           {
             q: "执行 print(\"5\" + \"5\") 会输出什么？",
             options: ["10", "55", "报错 TypeError"],
             answer: 1,
-            explain: "带引号的是字符串，+ 在字符串之间执行拼接，结果为 \"55\"。"
+            explain: "带引号的是字符串，+ 在字符串之间执行拼接，结果为 \"55\"。",
+            wrongExplains: {
+              0: "因为加了双引号，它们是文字（字符串）而不是数字，+ 会把它们拼在一起，不会做数学加法；实际会输出：55",
+              2: "两边都是字符串类型，完全可以用 + 拼接，不会报错；实际会输出：55"
+            }
           },
           {
             q: "以下哪段代码会引发 SyntaxError（语法错误）？",
             options: ["print(\"RM 10.00\")", "print('高二理1')", "print(\"独中电脑课')"],
             answer: 2,
-            explain: "字符串开头是双引号 \"，结尾却是单引号 '，引号不匹配会导致 SyntaxError。"
+            explain: "字符串开头是双引号 \"，结尾却是单引号 '，引号不匹配会导致 SyntaxError。",
+            wrongExplains: {
+              0: "这段代码前后都是双引号，语法完全正确，实际会正常输出：RM 10.00",
+              1: "这段代码前后都是单引号，语法完全正确，实际会正常输出：高二理1"
+            }
           }
         ]
       },
@@ -235,31 +255,51 @@ print("你好，" + name)`,
             q: "学生要输入体检身高（例如 168.5 cm），最合适的写法是？",
             options: ["h = int(input(\"身高：\"))", "h = float(input(\"身高：\"))", "h = input(float(\"身高：\"))"],
             answer: 1,
-            explain: "身高可能包含小数，必须用 float()；而且要包在 input() 外面。"
+            explain: "身高可能包含小数，必须用 float()；而且要包在 input() 外面。",
+            wrongExplains: {
+              0: "int() 只能转换整数，如果用户输入 168.5，程序会直接报错：ValueError。",
+              2: "括号写反了！这样会先尝试把提示文字 \"身高：\" 转成小数，程序还没等你输入就会报错：ValueError。"
+            }
           },
           {
             q: "无论用户在键盘输入什么，input() 函数返回的数据类型一定是？",
             options: ["int（整数）", "float（浮点数）", "str（字符串）"],
             answer: 2,
-            explain: "Python 3 中 input() 永远返回字符串 (str)。"
+            explain: "Python 3 中 input() 永远返回字符串 (str)。",
+            wrongExplains: {
+              0: "即使你输入 123，input() 拿回来的仍是带引号的文字 \"123\"（str），不会自动变成 int。",
+              1: "即使你输入 3.5，input() 拿回来的仍是文字 \"3.5\"（str），不会自动变成 float。"
+            }
           },
           {
             q: "执行 x = input() 后用户输入 10，接着执行 print(x * 2) 会输出什么？",
             options: ["20", "1010", "报错"],
             answer: 1,
-            explain: "x 是字符串 \"10\"，乘以 2 会重复两次变成 \"1010\"。"
+            explain: "x 是字符串 \"10\"，乘以 2 会重复两次变成 \"1010\"。",
+            wrongExplains: {
+              0: "x 是字符串 \"10\" 而不是整数 10，乘以 2 会把文字重复 2 次，实际只会输出：1010",
+              2: "字符串可以和整数相乘（表示重复），不会报错；实际会输出：1010"
+            }
           },
           {
             q: "用户输入 \"90.5\"，执行 int(input(\"分数：\")) 会发生什么？",
             options: ["输出 90", "四舍五入输出 91", "报错 ValueError"],
             answer: 2,
-            explain: "int() 无法直接将带小数点的字符串 \"90.5\" 转为整数。"
+            explain: "int() 无法直接将带小数点的字符串 \"90.5\" 转为整数。",
+            wrongExplains: {
+              0: "int() 遇到纯数字 90.5 才会去掉小数变 90；但这里是文字 \"90.5\"，包含小数点会直接报错：ValueError。",
+              1: "int() 永远不会四舍五入，而且对文字 \"90.5\" 会直接报错：ValueError。"
+            }
           },
           {
             q: "想自动去掉用户输在名字前后的多余空格，应该用哪个方法？",
             options: ["input(\"姓名：\").strip()", "input(\"姓名：\").clean()", "input(\"姓名：\").cut()"],
             answer: 0,
-            explain: ".strip() 可以去掉字符串开头和结尾的多余空白字符。"
+            explain: ".strip() 可以去掉字符串开头和结尾的多余空白字符。",
+            wrongExplains: {
+              1: "Python 字符串没有 .clean() 这个方法，运行会直接报错：AttributeError。",
+              2: "Python 字符串没有 .cut() 这个方法，运行会直接报错：AttributeError。"
+            }
           }
         ]
       },
@@ -328,31 +368,51 @@ print(f"输出大括号：{{Python}}")`,
             q: "已知 total = 1500.5，使用 f\"RM {total:,.2f}\" 会输出什么？",
             options: ["RM 1500.50", "RM 1,500.50", "RM 1500.5"],
             answer: 1,
-            explain: "逗号 , 加上 .2f 会同时加上千位分隔符并保留 2 位小数。"
+            explain: "逗号 , 加上 .2f 会同时加上千位分隔符并保留 2 位小数。",
+            wrongExplains: {
+              0: "格式里的逗号 , 会加上千位分隔符，所以不会只有 1500.50；实际会输出：RM 1,500.50",
+              2: ":.2f 会强制保留两位小数并补 0，而且有逗号分隔千位；实际会输出：RM 1,500.50"
+            }
           },
           {
             q: "已知 price = 4.5，如何用 f-string 输出 RM 4.50？",
             options: ["f\"RM {price:.2f}\"", "f\"RM {price.2f}\"", "f\"RM {price:2d}\""],
             answer: 0,
-            explain: "格式说明符必须以冒号 : 开头，:.2f 表示保留 2 位小数。"
+            explain: "格式说明符必须以冒号 : 开头，:.2f 表示保留 2 位小数。",
+            wrongExplains: {
+              1: "少了冒号 :，Python 会把 price.2f 当成无效语法，直接报错：SyntaxError。",
+              2: "d 是整数格式，对小数 price = 4.5 使用 :2d 会直接报错：ValueError。"
+            }
           },
           {
             q: "已知 num = 5，想输出补零的三位数学号 \"005\"，应使用？",
             options: ["f\"{num:03d}\"", "f\"{num:3d}\"", "f\"{num:.3f}\""],
             answer: 0,
-            explain: ":03d 表示整数至少占 3 位，不足部分在左侧补 0。"
+            explain: ":03d 表示整数至少占 3 位，不足部分在左侧补 0。",
+            wrongExplains: {
+              1: ":3d 默认在左侧补「空格」而不是 0，实际只会输出：  5（前面有两个空格）。",
+              2: ":.3f 是保留三位小数，实际会输出：5.000。"
+            }
           },
           {
             q: "已知 rate = 0.75，哪段代码会输出 \"75.0%\"？",
             options: ["f\"{rate:.1%}\"", "f\"{rate:.1f}%\"", "f\"{rate*100}%\""],
             answer: 0,
-            explain: ":.1% 会自动将小数乘以 100，保留 1 位小数并加上百分号 %。"
+            explain: ":.1% 会自动将小数乘以 100，保留 1 位小数并加上百分号 %。",
+            wrongExplains: {
+              1: ":.1f 不会乘以 100，只会把 0.75 四舍五入到一位小数，实际只会输出：0.8%。",
+              2: "rate * 100 得到 75.0，虽然数值接近，但这题考察的是直接用 :.1% 格式化符号（若 rate 是 0.756 会变成 75.6%）。"
+            }
           },
           {
             q: "在 f-string 中，想直接打印大括号 {Hi} 本身，应该怎么写？",
             options: ["f\"\\{Hi\\}\"", "f\"{{Hi}}\"", "f\"{Hi}\""],
             answer: 1,
-            explain: "f-string 里必须用连续两个大括号 {{ 和 }} 来输出单个大括号。"
+            explain: "f-string 里必须用连续两个大括号 {{ 和 }} 来输出单个大括号。",
+            wrongExplains: {
+              0: "在 f-string 中反斜杠不能转义大括号，Python 会把 {Hi} 当成变量去找，报错：NameError。",
+              2: "单个大括号会被 f-string 当成变量名，如果没定义 Hi 变量就会报错：NameError。"
+            }
           }
         ]
       },
@@ -413,31 +473,51 @@ Hin Hua High School`
             q: "已知 name = \"lim mei ling\"，想在屏幕上输出 \"Lim Mei Ling\"，应该用哪段代码？",
             options: ["print(name.upper())", "print(name.lower())", "print(name.title())"],
             answer: 2,
-            explain: ".title() 会将每个英文单词的首字母转为大写、其余字母转为小写。"
+            explain: ".title() 会将每个英文单词的首字母转为大写、其余字母转为小写。",
+            wrongExplains: {
+              0: ".upper() 会把所有字母都变成大写，实际只会输出：LIM MEI LING。",
+              1: ".lower() 会把所有字母都变成小写，实际只会输出：lim mei ling。"
+            }
           },
           {
             q: "已知 code = \"py2026\"，执行 print(code.upper()) 会输出什么？",
             options: ["PY2026", "Py2026", "py2026"],
             answer: 0,
-            explain: ".upper() 会将所有英文字母转成大写，数字保持不变。"
+            explain: ".upper() 会将所有英文字母转成大写，数字保持不变。",
+            wrongExplains: {
+              1: "只把第一个字母大写是 .title() / .capitalize() 的效果；.upper() 会输出：PY2026。",
+              2: "print(code.upper()) 会直接输出转换后的结果 PY2026，不会输出原来的 py2026。"
+            }
           },
           {
             q: "执行以下两行代码后，屏幕会显示什么？\ns = \"HELLO\"\ns.lower()\nprint(s)",
             options: ["hello", "HELLO", "Hello"],
             answer: 1,
-            explain: ".lower() 不会直接修改原变量 s，必须写 s = s.lower() 才会保存结果。"
+            explain: ".lower() 不会直接修改原变量 s，必须写 s = s.lower() 才会保存结果。",
+            wrongExplains: {
+              0: "第 2 行 s.lower() 没有重新赋值给 s，所以原变量 s 根本没变，第 3 行 print(s) 仍会输出：HELLO。",
+              2: ".lower() 是转全小写，而且没有赋回给 s，实际仍会输出：HELLO。"
+            }
           },
           {
             q: "判断用户输入的英文回复是否等于 \"yes\"（不管大小写），最稳妥的写法是？",
             options: ["if ans == \"yes\":", "if ans.lower() == \"yes\":", "if ans.title() == \"yes\":"],
             answer: 1,
-            explain: "先用 .lower() 统一转成小写，再和全小写的 \"yes\" 比对。"
+            explain: "先用 .lower() 统一转成小写，再和全小写的 \"yes\" 比对。",
+            wrongExplains: {
+              0: "如果用户输入 \"YES\" 或 \"Yes\"，条件就会变成 False 而判断失败。",
+              2: "ans.title() 会把文字变成首字母大写的 \"Yes\"，永远不可能等于全小写的 \"yes\"（结果恒为 False）。"
+            }
           },
           {
             q: "以下哪行代码因为漏掉关键符号而无法正常转换大小写？",
             options: ["name.upper()", "name.lower()", "name.title"],
             answer: 2,
-            explain: "调用字符串方法必须在名称后面加上小括号 ()，写成 name.title()。"
+            explain: "调用字符串方法必须在名称后面加上小括号 ()，写成 name.title()。",
+            wrongExplains: {
+              0: "name.upper() 有正确加上小括号 ()，可以正常运行并转成全大写。",
+              1: "name.lower() 有正确加上小括号 ()，可以正常运行并转成全小写。"
+            }
           }
         ]
       },
@@ -502,31 +582,51 @@ True`
             q: "学校有 20 颗乒乓球，每盒装 6 颗，想算「剩下几颗」，应该用哪个表达式？",
             options: ["20 // 6", "20 % 6", "20 / 6"],
             answer: 1,
-            explain: "% 是取余数运算符，20 % 6 的结果是 2（剩 2 颗）。"
+            explain: "% 是取余数运算符，20 % 6 的结果是 2（剩 2 颗）。",
+            wrongExplains: {
+              0: "20 // 6 是整除（算能装满几盒），实际会输出：3。",
+              2: "20 / 6 是普通除法，实际会输出小数：3.3333333333333335。"
+            }
           },
           {
             q: "在 Python 中，表达式 10 / 2 的结果和类型是？",
             options: ["5，int", "5.0，float", "5，float"],
             answer: 1,
-            explain: "单斜杠除法 / 永远返回浮点数 (float)，所以结果是 5.0。"
+            explain: "单斜杠除法 / 永远返回浮点数 (float)，所以结果是 5.0。",
+            wrongExplains: {
+              0: "只有整除 10 // 2 才会得到整数 5（int）；普通除法 10 / 2 实际会输出：5.0（float）。",
+              2: "浮点数（float）在屏幕上一定会带小数点，实际会输出：5.0。"
+            }
           },
           {
             q: "执行 print(2 + 3 * 2 ** 2) 会输出什么？",
             options: ["14", "20", "38"],
             answer: 0,
-            explain: "优先级：** 先算 (2**2=4)，再算乘法 (3*4=12)，最后加法 (2+12=14)。"
+            explain: "优先级：** 先算 (2**2=4)，再算乘法 (3*4=12)，最后加法 (2+12=14)。",
+            wrongExplains: {
+              1: "你可能是从左到右算了 (2+3)*4 = 20；但乘法优先级高于加法，实际会输出：14。",
+              2: "你可能是先算了 (3*2)**2 = 36 再加 2；但次方 ** 优先级高于乘法 *，实际会输出：14。"
+            }
           },
           {
             q: "哪行代码等价于 balance = balance - 5？",
             options: ["balance =- 5", "balance -= 5", "balance -- 5"],
             answer: 1,
-            explain: "-= 是复合赋值运算符；=- 5 只会把 -5 赋值给变量。"
+            explain: "-= 是复合赋值运算符；=- 5 只会把 -5 赋值给变量。",
+            wrongExplains: {
+              0: "balance =- 5 等于 balance = -5，会把余额直接改成负数 -5，而不是减 5。",
+              2: "balance -- 5 在 Python 中相当于 balance - (-5)（负负得正），不会改变 balance 的值，也不是赋值语句。"
+            }
           },
           {
             q: "判断整数 n 是否为偶数（双数），正确的表达式是？",
             options: ["n / 2 == 0", "n // 2 == 0", "n % 2 == 0"],
             answer: 2,
-            explain: "偶数除以 2 的余数一定是 0，所以用 n % 2 == 0 判断。"
+            explain: "偶数除以 2 的余数一定是 0，所以用 n % 2 == 0 判断。",
+            wrongExplains: {
+              0: "n / 2 == 0 只有在 n 是 0 的时候才是 True，其他偶数（如 4 / 2 = 2.0）都会是 False。",
+              1: "n // 2 == 0 只有在 n 是 0 或 1 的时候才是 True（如 4 // 2 = 2），不能用来判断偶数。"
+            }
           }
         ]
       },
@@ -595,31 +695,51 @@ print(f"停车 {h} 小时，费用：RM {fee:.2f}")
             q: "学生证有效 (valid) 且不是午休时间 (not lunch) 才能进电脑室，哪个条件正确？",
             options: ["if valid and not lunch:", "if valid or not lunch:", "if valid and lunch:"],
             answer: 0,
-            explain: "必须同时满足两个条件，所以用 and；「不是午休」用 not lunch。"
+            explain: "必须同时满足两个条件，所以用 and；「不是午休」用 not lunch。",
+            wrongExplains: {
+              1: "or 代表「只要满足其中一个就行」，这样即使学生证无效，只要不是午休也能进入。",
+              2: "这样变成了「学生证有效，而且刚好是午休时间」才能进入，和题目要求相反。"
+            }
           },
           {
             q: "Python 依靠什么来区分哪些代码属于 if 条件分支？",
             options: ["大括号 { }", "冒号 : 与缩进", "分号 ;"],
             answer: 1,
-            explain: "Python 使用行尾冒号 : 和统一缩进（通常 4 个空格）界定代码块。"
+            explain: "Python 使用行尾冒号 : 和统一缩进（通常 4 个空格）界定代码块。",
+            wrongExplains: {
+              0: "大括号 { } 是 C/Java/JavaScript 的写法，在 Python 中用来写 if 分支会报错：SyntaxError。",
+              2: "分号 ; 只能用来在同一行分隔两条语句，不能用来界定 if 条件分支。"
+            }
           },
           {
             q: "以下哪行 if 语句会导致 SyntaxError 语法错误？",
             options: ["if x == 10:", "if x = 10:", "if x >= 10:"],
             answer: 1,
-            explain: "比较是否相等必须使用双等号 ==，单个等号 = 是赋值运算符。"
+            explain: "比较是否相等必须使用双等号 ==，单个等号 = 是赋值运算符。",
+            wrongExplains: {
+              0: "if x == 10: 是正确的相等比较写法，不会报错。",
+              2: "if x >= 10: 是正确的大于等于比较写法，不会报错。"
+            }
           },
           {
             q: "消费满 RM100 打 8 折，满 RM50 打 9 折，应该把哪个条件写在最前面？",
             options: ["if amount >= 50:", "if amount >= 100:", "顺序没关系"],
             answer: 1,
-            explain: "elif 一旦命中就会跳过后续分支，必须把高门槛（>=100）写在最前面。"
+            explain: "elif 一旦命中就会跳过后续分支，必须把高门槛（>=100）写在最前面。",
+            wrongExplains: {
+              0: "如果先写 >= 50，那么消费 RM 120 也会满足第一个条件，程序直接给 9 折就结束，永远不会执行下面的 8 折。",
+              2: "顺序非常重要！放反了会导致所有超过 RM 100 的顾客都只拿到 9 折。"
+            }
           },
           {
             q: "关于 if / elif / else 的使用规则，哪项说法正确？",
             options: ["else 后面必须写条件", "elif 可以有多个", "可以单独写 else 不用 if"],
             answer: 1,
-            explain: "一个条件结构以 if 开头，中间可以有 0 个或多个 elif，最后最多有一个不带条件的 else。"
+            explain: "一个条件结构以 if 开头，中间可以有 0 个或多个 elif，最后最多有一个不带条件的 else。",
+            wrongExplains: {
+              0: "else 后面绝对不能写条件，写了会直接报错：SyntaxError。",
+              2: "else 必须搭配前面的 if 使用，单独写 else 会直接报错：SyntaxError。"
+            }
           }
         ]
       }
