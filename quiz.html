@@ -187,25 +187,25 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
+      width: 100%;
+      text-align: left;
+      background-color: #ffffff;
       padding: 12px 14px;
       border: 1px solid var(--border);
       border-radius: 10px;
       cursor: pointer;
-      transition: background-color 0.15s, border-color 0.15s;
+      transition: background-color 0.15s, border-color 0.15s, transform 0.05s;
       font-weight: 400;
       margin-bottom: 0;
     }
 
-    .option-label:hover {
-      background-color: #f8fafc;
-      border-color: #94a3b8;
+    .option-label:hover:not(:disabled) {
+      background-color: #eff6ff;
+      border-color: #60a5fa;
     }
 
-    .option-label input[type="radio"] {
-      margin-top: 4px;
-      transform: scale(1.15);
-      accent-color: var(--primary);
-      flex-shrink: 0;
+    .option-label:active:not(:disabled) {
+      transform: scale(0.99);
     }
 
     .option-label.correct-opt {
@@ -350,7 +350,7 @@
   <div class="container">
     <header>
       <h1>Python 基础课｜综合挑战（50题）</h1>
-      <p>马来西亚华文独中・高中电脑课｜涵盖 print、input、f-strings、大小写转换、operation、if/elif/else｜做一题立刻看解析</p>
+      <p>马来西亚华文独中・高中电脑课｜涵盖 print、input、f-strings、大小写转换、operation、if/elif/else｜点击选项立刻批改看答案</p>
     </header>
 
     <!-- 答题画面（打开直接进入） -->
@@ -410,7 +410,12 @@
           "print(\"欢迎光临食堂\" + \"今日特餐：椰浆饭\")"
         ],
         "answer": 0,
-        "explain": "在 Python 字符串中，\\n 是换行转义字符，可以将文字分两行输出。/n 只会照原样打印斜杠和 n。"
+        "explain": "在 Python 字符串中，\\n 是换行转义字符，可以将文字分两行输出。/n 只会照原样打印斜杠和 n。",
+        "wrongExplains": {
+          1: "正斜杠 /n 不是换行符，它只会被当成普通文字，实际只会输出在同一行：欢迎光临食堂/n今日特餐：椰浆饭",
+          2: "逗号 , 默认只会在两个项目中间加一个空格，不会换行，实际输出：欢迎光临食堂 今日特餐：椰浆饭",
+          3: "加号 + 只会把两段文字紧贴着拼在同一行，不会换行，实际输出：欢迎光临食堂今日特餐：椰浆饭"
+        }
       },
       {
         "q": "【print】执行以下代码后，屏幕会显示什么？\nprint(\"独中\", \"Python\", \"课\", sep=\"-\")",
@@ -421,7 +426,12 @@
           "独中-Python-课-"
         ],
         "answer": 1,
-        "explain": "print() 的 sep 参数用于指定多个输出项之间的分隔符，默认是空格，这里改为 \"-\"。"
+        "explain": "print() 的 sep 参数用于指定多个输出项之间的分隔符，默认是空格，这里改为 \"-\"。",
+        "wrongExplains": {
+          0: "题目已经用 sep=\"-\" 把默认空格改成了短横线 -，所以不会显示空格。",
+          2: "sep=\"-\" 管的是项目「中间」的分隔符，不会把短横线放到最后面。",
+          3: "sep=\"-\" 只会在项目之间插入，不会在最后一个项目「课」的后面多加一个 -。"
+        }
       },
       {
         "q": "【print】林老师想在打印学生签到状态时，不自动换行，让下一个 print 接在后面。以下哪段代码正确？",
@@ -432,7 +442,12 @@
           "print(\"林小明\", next=\"\"); print(\"已签到\")"
         ],
         "answer": 0,
-        "explain": "print() 默认在结尾加上换行符 (end=\"\\n\")。设置 end=\"\" 可取消自动换行，使两段输出接在同一行。"
+        "explain": "print() 默认在结尾加上换行符 (end=\"\\n\")。设置 end=\"\" 可取消自动换行，使两段输出接在同一行。",
+        "wrongExplains": {
+          1: "sep=\"\" 只管同一个 print 里面多个项目之间的间隔，不能取消结尾的自动换行，结果仍会分成两行。",
+          2: "\\n 是强制换行符，加了反而会多空一行。",
+          3: "Python 的 print() 函数根本没有 next 这个参数，运行会直接报错：TypeError。"
+        }
       },
       {
         "q": "【print】校庆摊位要打印一排 10 个等号作为分隔线，哪段代码最简洁且正确？",
@@ -443,7 +458,12 @@
           "print(10 / \"=\")"
         ],
         "answer": 1,
-        "explain": "字符串与整数使用 * 运算表示重复该字符串指定次数，\"=\" * 10 会得到 \"==========\"。"
+        "explain": "字符串与整数使用 * 运算表示重复该字符串指定次数，\"=\" * 10 会得到 \"==========\"。",
+        "wrongExplains": {
+          0: "字符串和整数不能直接用 + 相加，运行会报错：TypeError。",
+          2: "^ 在 Python 中不是重复也不是次方符号，对字符串和整数使用会报错：TypeError。",
+          3: "数字不能除以字符串，运行会直接报错：TypeError。"
+        }
       },
       {
         "q": "【print】执行以下代码的结果是什么？\nprint(\"他说：\\\"今天要交作业\\\"\")",
@@ -454,7 +474,12 @@
           "他说：今天要交作业"
         ],
         "answer": 1,
-        "explain": "在双引号字符串内部使用 \\\" 可以转义双引号，使其作为普通字符输出。"
+        "explain": "在双引号字符串内部使用 \\\" 可以转义双引号，使其作为普通字符输出。",
+        "wrongExplains": {
+          0: "反斜杠 \\ 在这里起「转义」作用，不会被印出来，屏幕上只会看到双引号 \"。",
+          2: "因为双引号前面有反斜杠 \\\" 转义，Python 知道它是文字内容而不是字符串结尾，语法完全正确。",
+          3: "\\\" 会被输出为双引号字符 \"，不会消失。"
+        }
       },
       {
         "q": "【print】以下哪段代码在 Python 中会引发 SyntaxError（语法错误）？",
@@ -465,7 +490,12 @@
           "print(123)"
         ],
         "answer": 2,
-        "explain": "字符串开头使用了双引号 \"，结尾却用了单引号 '，引号不匹配会导致 SyntaxError。"
+        "explain": "字符串开头使用了双引号 \"，结尾却用了单引号 '，引号不匹配会导致 SyntaxError。",
+        "wrongExplains": {
+          0: "这段代码前后都是双引号，成对匹配，语法完全正确，实际会正常输出：RM 5.50",
+          1: "这段代码前后都是单引号，成对匹配，语法完全正确，实际会正常输出：巴生滨华",
+          3: "直接打印整数不需要引号，语法完全正确，实际会正常输出：123"
+        }
       },
       {
         "q": "【print】执行以下代码，屏幕会输出什么？\nprint(\"A\", \"B\", sep=\", \", end=\"!\")\nprint(\"C\")",
@@ -476,7 +506,12 @@
           "A, B, C!"
         ],
         "answer": 0,
-        "explain": "第一行 print 用 \", \" 分隔 A 和 B，结尾用 \"!\" 取代换行，因此第二行的 C 会紧接在 \"!\" 后面输出。"
+        "explain": "第一行 print 用 \", \" 分隔 A 和 B，结尾用 \"!\" 取代换行，因此第二行的 C 会紧接在 \"!\" 后面输出。",
+        "wrongExplains": {
+          1: "end=\"!\" 已经取代了默认的换行符，所以 C 不会换行，会紧接在感叹号后面输出。",
+          2: "sep=\", \" 把 A 和 B 中间的空格改成了「逗号+空格」，所以不会是 A B。",
+          3: "第一行 print 结束时已经输出了 !，然后才打印第二行的 C，因此 ! 会在 B 后面而不是 C 后面。"
+        }
       },
       {
         "q": "【print】若要在 Python 中打印路径 C:\\new_folder\\python.py 而不让 \\n 被当成换行符，以下哪种写法最合适？",
@@ -487,7 +522,12 @@
           "print(\"C:new_folderpython.py\")"
         ],
         "answer": 1,
-        "explain": "在字符串前加 r 表示原始字符串（raw string），反斜杠 \\ 会被当作普通字符处理，不会触发转义。"
+        "explain": "在字符串前加 r 表示原始字符串（raw string），反斜杠 \\ 会被当作普通字符处理，不会触发转义。",
+        "wrongExplains": {
+          0: "没有加 r 时，\\n 会被当成换行符，实际会输出两行：C: 和 ew_folder\\python.py。",
+          2: "这样改动了原本的路径内容，把 \\new_folder 错改成了 /n。",
+          3: "这样把所有的反斜杠 \\ 都删掉了，不是正确的电脑文件路径。"
+        }
       },
 
       // ==================== 2. input() 与数据类型转换 (第 9–16 题) ====================
@@ -500,7 +540,12 @@
           "根据输入自动决定"
         ],
         "answer": 2,
-        "explain": "在 Python 3 中，input() 永远返回字符串（str）。如果要做数学运算，必须用 int() 或 float() 转换。"
+        "explain": "在 Python 3 中，input() 永远返回字符串（str）。如果要做数学运算，必须用 int() 或 float() 转换。",
+        "wrongExplains": {
+          0: "即使你输入 123，input() 返回的仍是带引号的文字 \"123\"（str），不会自动变成 int。",
+          1: "即使你输入 3.5，input() 返回的仍是文字 \"3.5\"（str），不会自动变成 float。",
+          3: "Python 3 的 input() 不会自动判断类型，它永远固定返回 str 字符串。"
+        }
       },
       {
         "q": "【input】小明写了一段计算食堂午餐费的代码，但输入 8 后程序报错 TypeError：\nprice = input(\"输入午餐价格：\")\ntotal = price + 2\n请问该如何修改？",
@@ -511,7 +556,12 @@
           "price = str(input(\"输入午餐价格：\"))"
         ],
         "answer": 0,
-        "explain": "price 是字符串，不能直接与整数 2 相加。使用 int()（或 float()）将其转为数字后再相加。"
+        "explain": "price 是字符串，不能直接与整数 2 相加。使用 int()（或 float()）将其转为数字后再相加。",
+        "wrongExplains": {
+          1: "这样会变成文字拼接 \"8\" + \"2\" = \"82\"，并不是数学加法 10。",
+          2: "price 依然是字符串，直接 print(price + 2) 一样会报错：TypeError。",
+          3: "input() 本身返回的就是 str，再包一层 str() 没有任何作用，依然会报错：TypeError。"
+        }
       },
       {
         "q": "【input】学生需要输入带有小数的体检体重（例如 56.8 kg），以下哪行代码最合适？",
@@ -522,7 +572,12 @@
           "weight = bool(input(\"体重(kg)：\"))"
         ],
         "answer": 1,
-        "explain": "体重可能包含小数，应使用 float() 转换；如果用 int(\"56.8\") 会引发 ValueError。"
+        "explain": "体重可能包含小数，应使用 float() 转换；如果用 int(\"56.8\") 会引发 ValueError。",
+        "wrongExplains": {
+          0: "int() 只能转换整数，如果用户输入 56.8，程序会直接报错：ValueError。",
+          2: "str() 拿到的是文字 \"56.8\"，后续无法用来做数学计算（如算 BMI）。",
+          3: "bool() 会把任何非空输入都变成 True，完全丢失了体重数值。"
+        }
       },
       {
         "q": "【input】执行以下代码，若用户输入 15，程序会输出什么？\nx = input(\"请输入数字：\")\nprint(x * 3)",
@@ -533,7 +588,12 @@
           "TypeError 错误"
         ],
         "answer": 1,
-        "explain": "input() 返回字符串 \"15\"，字符串乘以整数 3 会重复三次，结果是 \"151515\"。"
+        "explain": "input() 返回字符串 \"15\"，字符串乘以整数 3 会重复三次，结果是 \"151515\"。",
+        "wrongExplains": {
+          0: "x 没有用 int() 转换，所以它是文字 \"15\" 而不是数字 15，不会算出 45。",
+          2: "字符串乘以 3 会紧贴着重复三次，中间不会自动加空格。",
+          3: "字符串可以和整数相乘（表示重复），不会报错；实际会输出：151515。"
+        }
       },
       {
         "q": "【input】用户输入成绩 \"85.5\"，执行 int(input(\"成绩：\")) 会发生什么？",
@@ -544,7 +604,12 @@
           "输出 85.5"
         ],
         "answer": 2,
-        "explain": "int() 无法直接将包含小数点的字符串 \"85.5\" 转为整数，会引发 ValueError。需先 float() 再 int()。"
+        "explain": "int() 无法直接将包含小数点的字符串 \"85.5\" 转为整数，会引发 ValueError。需先 float() 再 int()。",
+        "wrongExplains": {
+          0: "只有纯数字 85.5 传给 int() 才会得到 85；这里是带小数点的字符串 \"85.5\"，会直接报错：ValueError。",
+          1: "int() 永远不会四舍五入，而且对字符串 \"85.5\" 会直接报错：ValueError。",
+          3: "int() 不可能输出带小数点的结果，这里会直接报错：ValueError。"
+        }
       },
       {
         "q": "【input】校园书局收银程序要求输入书本数量 qty，以下哪行代码能正确读取整数数量？",
@@ -555,7 +620,12 @@
           "qty = input(\"数量：\").int()"
         ],
         "answer": 1,
-        "explain": "正确写法是将 input() 的返回值包在 int() 里面：int(input(\"提示文字\"))。"
+        "explain": "正确写法是将 input() 的返回值包在 int() 里面：int(input(\"提示文字\"))。",
+        "wrongExplains": {
+          0: "括号写反了！Python 会先尝试把提示文字 \"数量：\" 转成整数，立刻报错：ValueError。",
+          2: "赋值号 = 左边只能是变量名，不能是函数调用 int(qty)，运行会报错：SyntaxError。",
+          3: "Python 的字符串没有 .int() 这个方法，运行会报错：AttributeError。"
+        }
       },
       {
         "q": "【input】若用户输入 RM12，而代码是 amount = float(input(\"金额：\"))，会出现什么结果？",
@@ -566,7 +636,12 @@
           "amount 等于 \"RM12\""
         ],
         "answer": 2,
-        "explain": "float() 只能转换纯数字形式的字符串，包含字母 \"RM\" 会导致 ValueError。"
+        "explain": "float() 只能转换纯数字形式的字符串，包含字母 \"RM\" 会导致 ValueError。",
+        "wrongExplains": {
+          0: "因为输入里包含了字母 RM，float() 无法识别，会直接报错：ValueError。",
+          1: "Python 不会自动帮你去掉字母 RM，遇到非数字字符会直接报错：ValueError。",
+          3: "因为外面包了 float()，它一定会尝试转成浮点数，失败后直接报错：ValueError。"
+        }
       },
       {
         "q": "【input】为了避免用户输入姓名时前后多打了空格，通常会配合哪个字符串方法？",
@@ -577,7 +652,12 @@
           "name = input(\"姓名：\").cut()"
         ],
         "answer": 0,
-        "explain": ".strip() 可以去掉字符串开头和结尾的多余空白字符（空格、制表符等）。"
+        "explain": ".strip() 可以去掉字符串开头和结尾的多余空白字符（空格、制表符等）。",
+        "wrongExplains": {
+          1: "Python 字符串没有 .clean() 这个方法，运行会报错：AttributeError。",
+          2: "Python 字符串没有 .remove() 这个方法（那是列表 list 的方法），运行会报错：AttributeError。",
+          3: "Python 字符串没有 .cut() 这个方法，运行会报错：AttributeError。"
+        }
       },
 
       // ==================== 3. f-strings 格式化输出 (第 17–24 题) ====================
@@ -590,7 +670,12 @@
           "print(\"f{name}的成绩是 {score} 分\")"
         ],
         "answer": 0,
-        "explain": "f-string 必须在开引号前加上 f（或 F），并且用大括号 {} 包裹变量名。"
+        "explain": "f-string 必须在开引号前加上 f（或 F），并且用大括号 {} 包裹变量名。",
+        "wrongExplains": {
+          1: "开引号前面漏掉了字母 f，实际只会原样输出：{name}的成绩是 {score} 分。",
+          2: "f-string 必须用大括号 {} 包裹变量，圆括号 () 会被当成普通文字，实际输出：(name)的成绩是 (score) 分。",
+          3: "f 必须写在引号「外面」，写在引号里面只会原样输出：f{name}的成绩是 {score} 分。"
+        }
       },
       {
         "q": "【f-strings】食堂一杯美禄价格为 price = 3.5，如何用 f-string 格式化为保留两位小数的 RM 3.50？",
@@ -601,7 +686,12 @@
           "f\"RM {price:round(2)}\""
         ],
         "answer": 0,
-        "explain": ":.2f 表示以浮点数（float）格式输出，并保留小数点后 2 位。"
+        "explain": ":.2f 表示以浮点数（float）格式输出，并保留小数点后 2 位。",
+        "wrongExplains": {
+          1: "少了小数点 .，:2f 默认会保留 6 位小数，实际输出：RM 3.500000。",
+          2: "d 是整数格式，不能带小数点 .2，对浮点数使用 :.2d 会直接报错：ValueError。",
+          3: "格式说明符里不能直接写 round(2)，运行会报错：ValueError。"
+        }
       },
       {
         "q": "【f-strings】执行以下代码，输出是什么？\na = 5\nb = 3\nprint(f\"{a} + {b} = {a + b}\")",
@@ -612,7 +702,12 @@
           "SyntaxError"
         ],
         "answer": 1,
-        "explain": "f-string 的大括号 {} 内可以直接写表达式，Python 会先计算 a + b 得到 8 再填入。"
+        "explain": "f-string 的大括号 {} 内可以直接写表达式，Python 会先计算 a + b 得到 8 再填入。",
+        "wrongExplains": {
+          0: "大括号内的变量会被替换成真实数值 5 和 3，不会原样输出字母 a 和 b。",
+          2: "a 和 b 都是整数，a + b 做的是数学加法 5 + 3 = 8，不是字符串拼接 53。",
+          3: "f-string 的语法完全正确，不会报错。"
+        }
       },
       {
         "q": "【f-strings】已知义卖会总收入 total = 12345.6，使用 f\"RM {total:,.2f}\" 会输出什么？",
@@ -623,7 +718,12 @@
           "报错 ValueError"
         ],
         "answer": 1,
-        "explain": "逗号 , 加上 .2f 可以同时添加千位分隔符并保留两位小数，输出 RM 12,345.60。"
+        "explain": "逗号 , 加上 .2f 可以同时添加千位分隔符并保留两位小数，输出 RM 12,345.60。",
+        "wrongExplains": {
+          0: "格式里的逗号 , 会加上千位分隔符，所以应该是 12,345.60 而不是 12345.60。",
+          2: "Python 默认采用英文数字格式（千位用逗号 ,、小数用点 .），不会把两者对调。",
+          3: ",.2f 是 f-string 完全合法的标准写法，不会报错。"
+        }
       },
       {
         "q": "【f-strings】在 f-string 中，如果想直接输出大括号字符本身，例如 {Python}，应该怎么写？",
@@ -634,7 +734,12 @@
           "f\"[Python]\""
         ],
         "answer": 1,
-        "explain": "在 f-string 中，连续两个大括号 {{ 和 }} 会被转义并输出单个大括号 { 和 }。"
+        "explain": "在 f-string 中，连续两个大括号 {{ 和 }} 会被转义并输出单个大括号 { 和 }。",
+        "wrongExplains": {
+          0: "在 f-string 里反斜杠不能转义大括号，Python 会把 Python 当成变量去找，报错：NameError。",
+          2: "单个大括号会被当成变量替换，如果没定义变量 Python 就会报错：NameError。",
+          3: "这样输出的是中括号 [Python]，不是题目要求的大括号 {Python}。"
+        }
       },
       {
         "q": "【f-strings】已知出勤率 rate = 0.875，哪段 f-string 代码会输出“87.5%”？",
@@ -645,7 +750,12 @@
           "f\"{rate*100}%\""
         ],
         "answer": 0,
-        "explain": ":.1% 会自动将小数乘以 100，保留 1 位小数并加上百分号 %。"
+        "explain": ":.1% 会自动将小数乘以 100，保留 1 位小数并加上百分号 %。",
+        "wrongExplains": {
+          1: ":.1f 不会自动乘以 100，实际只会输出：0.9%。",
+          2: "少了小数点 .，默认会保留 6 位小数，实际输出：87.500000%。",
+          3: "这里没有控制小数位数，虽然 0.875*100 刚好是 87.5%，但标准的百分比格式化符号是 :.1%。"
+        }
       },
       {
         "q": "【f-strings】已知 num = 7，要将学生编号格式化为三位数补零的 \"007\"，应使用哪段 f-string？",
@@ -656,7 +766,12 @@
           "f\"{num:003}\""
         ],
         "answer": 0,
-        "explain": ":03d 表示整数（d）至少占 3 位，不足部分在左侧用 0 填充。"
+        "explain": ":03d 表示整数（d）至少占 3 位，不足部分在左侧用 0 填充。",
+        "wrongExplains": {
+          1: ":3d 在左侧补的是「空格」而不是 0，实际输出：  7（前面两个空格）。",
+          2: ":.3f 是保留 3 位小数，实际输出：7.000。",
+          3: ":003 虽然在 Python 整数上有时也能补零，但标准且最清晰的整数格式化写法是 :03d（明确指定整数类型 d）。"
+        }
       },
       {
         "q": "【f-strings】以下代码试图输出“总计 RM 15”，但运行时报错，原因是？\nprice = 15\nprint(f\"总计 RM {price.2f}\")",
@@ -667,7 +782,12 @@
           "大括号里不能有数字 2"
         ],
         "answer": 0,
-        "explain": "f-string 的格式说明符必须以冒号 : 开头，正确写法是 {price:.2f}。"
+        "explain": "f-string 的格式说明符必须以冒号 : 开头，正确写法是 {price:.2f}。",
+        "wrongExplains": {
+          1: "price 是数字才能用 .2f 格式化小数，字符串反而无法使用 .2f（会报错：ValueError）。",
+          2: "f 写在双引号前面正是 f-string 的正确语法。",
+          3: "大括号里的 .2f 里的数字 2 表示保留两位小数，完全合法，问题只在于少了冒号 :。"
+        }
       },
 
       // ==================== 4. 字符串大小写转换 (第 25–32 题) ====================
@@ -680,7 +800,12 @@
           "报错 ValueError"
         ],
         "answer": 2,
-        "explain": ".upper() 会将字符串里的所有英文字母转为大写，数字保持不变，因此输出 S2026A。"
+        "explain": ".upper() 会将字符串里的所有英文字母转为大写，数字保持不变，因此输出 S2026A。",
+        "wrongExplains": {
+          0: "这是原变量 stu_id 的内容，但 print(stu_id.upper()) 会印出转成全大写后的结果 S2026A。",
+          1: "只把第一个字母大写是 .title() 或 .capitalize() 的效果；.upper() 会把后面的 a 也变成 A。",
+          3: "数字在 .upper() 中会被直接保留不变，不会报错。"
+        }
       },
       {
         "q": "【大小写】已知学生英文姓名 name = \"tan chong wei\"，想在奖状上显示 \"Tan Chong Wei\"，应该用哪个方法？",
@@ -691,7 +816,12 @@
           "name.strip()"
         ],
         "answer": 2,
-        "explain": ".title() 会将每个英文单词的第一个字母转成大写、其余字母转成小写，非常适合排版英文姓名。"
+        "explain": ".title() 会将每个英文单词的第一个字母转成大写、其余字母转成小写，非常适合排版英文姓名。",
+        "wrongExplains": {
+          0: "name.upper() 会全部变成大写：TAN CHONG WEI。",
+          1: "name.lower() 会全部保持小写：tan chong wei。",
+          3: "name.strip() 只会去掉头尾空格，不会改变字母大小写，结果仍是 tan chong wei。"
+        }
       },
       {
         "q": "【大小写】执行以下代码后，屏幕会显示什么？\nschool = \"HIN HUA high school\"\nprint(school.title())",
@@ -702,7 +832,12 @@
           "HIN Hua High School"
         ],
         "answer": 2,
-        "explain": ".title() 不但会把每个单词首字母变大写，还会把单词其余字母自动转成小写，输出 Hin Hua High School。"
+        "explain": ".title() 不但会把每个单词首字母变大写，还会把单词其余字母自动转成小写，输出 Hin Hua High School。",
+        "wrongExplains": {
+          0: "全部大写是 .upper() 的效果，不是 .title()。",
+          1: "全部小写是 .lower() 的效果，不是 .title()。",
+          3: ".title() 也会把原本全大写的 HIN 转换成只有首字母大写的 Hin。"
+        }
       },
       {
         "q": "【大小写】执行以下三行代码后，屏幕会输出什么？\nword = \"Python\"\nword.upper()\nprint(word)",
@@ -713,7 +848,12 @@
           "报错"
         ],
         "answer": 2,
-        "explain": ".upper() 不会直接修改原变量 word！如果没有写 word = word.upper()，原变量依然是 \"Python\"。"
+        "explain": ".upper() 不会直接修改原变量 word！如果没有写 word = word.upper()，原变量依然是 \"Python\"。",
+        "wrongExplains": {
+          0: "第 2 行 word.upper() 没有重新赋值给 word，所以原变量 word 根本没有改变，print(word) 仍是 Python。",
+          1: "代码中没有调用 .lower()，而且没有重新赋值，所以不会输出 python。",
+          3: "单独写 word.upper() 语法完全合法，只是转换结果被丢弃了，不会报错。"
+        }
       },
       {
         "q": "【大小写】在报名系统中，不管用户输入 \"YES\"、\"Yes\" 还是 \"yes\"，都想判定为同意。最稳妥的写法是？",
@@ -724,7 +864,12 @@
           "if ans.upper() == \"yes\":"
         ],
         "answer": 1,
-        "explain": "先用 .lower() 把输入统一转成全小写，再与全小写的 \"yes\" 比对，无论用户原本怎么打大小写都能正确匹配。"
+        "explain": "先用 .lower() 把输入统一转成全小写，再与全小写的 \"yes\" 比对，无论用户原本怎么打大小写都能正确匹配。",
+        "wrongExplains": {
+          0: "如果用户输入 \"YES\" 或 \"Yes\"，条件就会是 False 而判断失败。",
+          2: "ans.title() 的结果是 \"Yes\"（首字母大写），永远不可能等于全小写的 \"yes\"。",
+          3: "ans.upper() 的结果是 \"YES\"（全大写），永远不可能等于全小写的 \"yes\"。"
+        }
       },
       {
         "q": "【大小写】小明想把变量 code 转成全大写，却漏写了括号 print(code.upper)，会发生什么？",
@@ -735,7 +880,12 @@
           "什么都不输出"
         ],
         "answer": 1,
-        "explain": "调用字符串方法必须在名称后面加上小括号 ()，漏掉括号不会执行该方法，只会印出方法对象本身的信息。"
+        "explain": "调用字符串方法必须在名称后面加上小括号 ()，漏掉括号不会执行该方法，只会印出方法对象本身的信息。",
+        "wrongExplains": {
+          0: "没有加小括号 () 就没有真正调用该方法，不会输出全大写文字。",
+          2: "upper 不会变成 lower，漏掉括号只是印出方法对象信息。",
+          3: "print() 依然会输出内容，那就是方法本身的地址信息 <built-in method upper ...>。"
+        }
       },
       {
         "q": "【大小写】已知 text = \"高二理1 kl\"，执行 print(text.upper()) 会有什么结果？",
@@ -746,7 +896,12 @@
           "KL"
         ],
         "answer": 1,
-        "explain": "对中文或数字使用 .upper() 不会报错，Python 会保留中文与数字不变，只把其中的英文字母 kl 转成 KL。"
+        "explain": "对中文或数字使用 .upper() 不会报错，Python 会保留中文与数字不变，只把其中的英文字母 kl 转成 KL。",
+        "wrongExplains": {
+          0: "Python 完全支持在包含中文的字符串上调用 .upper()，不会报错。",
+          2: "其中的英文字母 kl 会被成功转成大写的 KL。",
+          3: ".upper() 不会删掉中文和数字，它们都会原样保留。"
+        }
       },
       {
         "q": "【大小写】结合 f-string 与 strip：已知 raw = \"  ali bin abu  \"，执行 print(f\"学生：{raw.strip().title()}\") 会输出什么？",
@@ -757,7 +912,12 @@
           "学生：ali bin abu"
         ],
         "answer": 2,
-        "explain": "先用 .strip() 去掉头尾多余空格，再用 .title() 将每个英文单词首字母大写，最终输出「学生：Ali Bin Abu」。"
+        "explain": "先用 .strip() 去掉头尾多余空格，再用 .title() 将每个英文单词首字母大写，最终输出「学生：Ali Bin Abu」。",
+        "wrongExplains": {
+          0: ".strip() 已经把头尾多余的空格全部去掉了，所以不会保留前后空白。",
+          1: ".title() 只把每个单词的首字母大写，全大写才是 .upper()。",
+          3: ".title() 会把每个单词的首字母转成大写，不会保持全小写。"
+        }
       },
 
       // ==================== 5. operation 运算符与优先级 (第 33–41 题) ====================
@@ -770,7 +930,12 @@
           "% 和 **"
         ],
         "answer": 1,
-        "explain": "// 是整除（取商的整数部分，25 // 6 = 4），% 是取余数（25 % 6 = 1）。"
+        "explain": "// 是整除（取商的整数部分，25 // 6 = 4），% 是取余数（25 % 6 = 1）。",
+        "wrongExplains": {
+          0: "普通除法 / 会算出小数 4.1666...，算「装满几筒」应该用整除 //。",
+          2: "/ 是普通除法，不能用来算「剩下几颗」，余数必须用 %。",
+          3: "** 是次方运算符，而且顺序也放反了。"
+        }
       },
       {
         "q": "【operation】执行以下代码，屏幕会输出什么？\nprint(10 + 4 * 2 ** 2)",
@@ -781,7 +946,12 @@
           "36"
         ],
         "answer": 1,
-        "explain": "运算优先级为：幂运算 ** 最先 (2**2 = 4)，其次乘法 * (4*4 = 16)，最后加法 + (10+16 = 26)。"
+        "explain": "运算优先级为：幂运算 ** 最先 (2**2 = 4)，其次乘法 * (4*4 = 16)，最后加法 + (10+16 = 26)。",
+        "wrongExplains": {
+          0: "你可能算成了 (10 + 4) * 4 = 56，但乘法优先级高于加法。",
+          2: "你可能算成了 (10 + 4 * 2) ** 2 = 784，但次方 ** 优先级最高。",
+          3: "你可能算成了 10 + (4 * 2) ** 2 = 74 或其他误算；记住先算 2**2=4，再 4*4=16，最后 10+16=26。"
+        }
       },
       {
         "q": "【operation】在 Python 中，表达式 10 / 2 的结果以及数据类型分别是？",
@@ -792,7 +962,12 @@
           "5.0，str"
         ],
         "answer": 1,
-        "explain": "Python 3 中单斜杠除法 / 永远返回浮点数（float），所以 10 / 2 的结果是 5.0。"
+        "explain": "Python 3 中单斜杠除法 / 永远返回浮点数（float），所以 10 / 2 的结果是 5.0。",
+        "wrongExplains": {
+          0: "只有整除 10 // 2 才会得到整数 5（int），普通除法 / 永远返回 float。",
+          2: "float 浮点数输出时一定会带小数点，是 5.0 而不是 5。",
+          3: "除法结果是数字（float），不是字符串（str）。"
+        }
       },
       {
         "q": "【operation】已知钱包余额 balance = 20，小明买了一盘 RM 6.50 的炒饭。哪行代码等价于 balance = balance - 6.50？",
@@ -803,7 +978,12 @@
           "balance -- 6.50"
         ],
         "answer": 1,
-        "explain": "-= 是复合赋值运算符，表示将左侧变量减去右侧数值后再存回左侧变量。"
+        "explain": "-= 是复合赋值运算符，表示将左侧变量减去右侧数值后再存回左侧变量。",
+        "wrongExplains": {
+          0: "balance =- 6.50 等于把负数 -6.50 直接赋值给 balance，余额会变成 -6.50。",
+          2: "这样会把余额直接覆盖成负数 -6.50，而不是减 6.50。",
+          3: "在 Python 中没有 -- 自减运算符，balance -- 6.50 等价于 balance - (-6.50)，不会修改 balance。"
+        }
       },
       {
         "q": "【operation】以下哪个表达式的结果是 True？",
@@ -814,7 +994,12 @@
           "10 >= 10"
         ],
         "answer": 3,
-        "explain": "10 >= 10 表示“10 大于或等于 10”，结果是 True。其余分别为 False（15%4=3、7//2=3、3!=3 为假）。"
+        "explain": "10 >= 10 表示“10 大于或等于 10”，结果是 True。其余分别为 False（15%4=3、7//2=3、3!=3 为假）。",
+        "wrongExplains": {
+          0: "15 除以 4 的余数是 3（不是 2），所以 15 % 4 == 2 是 False。",
+          1: "7 // 2 是整除，结果是整数 3（不是 3.5），所以是 False。",
+          2: "!= 代表「不等于」，3 等于 3，所以 3 != 3 是 False。"
+        }
       },
       {
         "q": "【operation】独中运动会报名条件：年龄 age 在 13 到 18 岁之间（含 13 和 18）。正确的逻辑表达式是？",
@@ -825,7 +1010,12 @@
           "age == 13 and age == 18"
         ],
         "answer": 0,
-        "explain": "同时满足“大于等于 13”和“小于等于 18”必须使用逻辑与 and（也可简写为 13 <= age <= 18）。"
+        "explain": "同时满足“大于等于 13”和“小于等于 18”必须使用逻辑与 and（也可简写为 13 <= age <= 18）。",
+        "wrongExplains": {
+          1: "用 or 的话，就算年龄是 5 岁（<=18）或 80 岁（>=13）都会变成 True，逻辑错了。",
+          2: "题目要求「含 13 和 18」，用 > 和 < 会把 13 岁和 18 岁排除掉。",
+          3: "一个人的年龄不可能同时等于 13 又等于 18，这个条件永远是 False。"
+        }
       },
       {
         "q": "【operation】执行以下代码，结果是什么？\nprint(not (5 > 3 and 2 > 4))",
@@ -836,7 +1026,12 @@
           "报错"
         ],
         "answer": 0,
-        "explain": "5 > 3 是 True，2 > 4 是 False；True and False 结果为 False；再经 not 取反得到 True。"
+        "explain": "5 > 3 是 True，2 > 4 是 False；True and False 结果为 False；再经 not 取反得到 True。",
+        "wrongExplains": {
+          1: "括号里的结果确实是 False，但别忘了前面还有一个 not，取反后结果是 True。",
+          2: "逻辑运算的结果一定是布尔值 True 或 False，不会是 None。",
+          3: "这段逻辑表达式语法完全正确，不会报错。"
+        }
       },
       {
         "q": "【operation】若要判断整数 n 是否为偶数（双数），正确的条件表达式是？",
@@ -847,7 +1042,12 @@
           "n % 2 == 1"
         ],
         "answer": 2,
-        "explain": "偶数除以 2 的余数一定是 0，因此用 n % 2 == 0 来判断。"
+        "explain": "偶数除以 2 的余数一定是 0，因此用 n % 2 == 0 来判断。",
+        "wrongExplains": {
+          0: "n / 2 == 0 只有在 n 等于 0 时才是 True（例如 4 / 2 = 2.0，不等于 0）。",
+          1: "n // 2 == 0 只有在 n 是 0 或 1 时才是 True（例如 4 // 2 = 2）。",
+          3: "n % 2 == 1 是用来判断「奇数（单数）」的。"
+        }
       },
       {
         "q": "【operation】执行以下代码，变量 x 的最终值是多少？\nx = 2\nx **= 3\nx += 4",
@@ -858,7 +1058,12 @@
           "64"
         ],
         "answer": 1,
-        "explain": "先计算 2 的 3 次方得到 8（x **= 3），再加 4 得到 12（x += 4）。"
+        "explain": "先计算 2 的 3 次方得到 8（x **= 3），再加 4 得到 12（x += 4）。",
+        "wrongExplains": {
+          0: "你可能把 2 ** 3 当成了 2 * 3 = 6，6 + 4 = 10；其实 ** 是次方，2 的 3 次方是 8。",
+          2: "2 ** 3 = 8，8 + 4 = 12，不是 14。",
+          3: "代码是先次方 (2**3=8) 再加 4 (8+4=12)，不是把 (2+4) 再算次方。"
+        }
       },
 
       // ==================== 6. if / elif / else 条件判断 (第 42–50 题) ====================
@@ -871,7 +1076,12 @@
           "分号 ;"
         ],
         "answer": 2,
-        "explain": "Python 使用行尾冒号 : 和统一的代码缩进来界定代码块。"
+        "explain": "Python 使用行尾冒号 : 和统一的代码缩进来界定代码块。",
+        "wrongExplains": {
+          0: "大括号 { } 是 C/Java/JavaScript 的写法，在 Python 中用来界定 if 分支会报错：SyntaxError。",
+          1: "圆括号 ( ) 在 Python 中用来包裹表达式优先级或函数参数，不能界定代码块。",
+          3: "分号 ; 只能用来在同一行分隔两条语句，不能界定 if 分支。"
+        }
       },
       {
         "q": "【if/elif/else】执行以下代码，屏幕会输出什么？\nscore = 78\nif score >= 80:\n    print(\"A\")\nelif score >= 70:\n    print(\"B\")\nelif score >= 60:\n    print(\"C\")\nelse:\n    print(\"F\")",
@@ -882,7 +1092,12 @@
           "F"
         ],
         "answer": 1,
-        "explain": "78 不满足 >= 80，但满足 >= 70，因此执行该分支输出 B，之后直接跳过剩余的 elif 和 else。"
+        "explain": "78 不满足 >= 80，但满足 >= 70，因此执行该分支输出 B，之后直接跳过剩余的 elif 和 else。",
+        "wrongExplains": {
+          0: "78 没有达到 >= 80，所以不会输出 A。",
+          2: "if / elif 结构只要命中第一个符合条件的分支，就会跳过后面所有的 elif，所以不会输出 C。",
+          3: "78 已经满足了 elif score >= 70，不会落入最后的 else 分支。"
+        }
       },
       {
         "q": "【if/elif/else】学校电脑室门禁系统规定：只有“学生证有效 (valid == True)”且“不是午休时间 (lunch == False)”才能进入。以下哪个条件正确？",
@@ -893,7 +1108,12 @@
           "if not valid and lunch:"
         ],
         "answer": 0,
-        "explain": "valid 为 True 且 not lunch 为 True（即 lunch 为 False），两个条件同时满足才能进入。"
+        "explain": "valid 为 True 且 not lunch 为 True（即 lunch 为 False），两个条件同时满足才能进入。",
+        "wrongExplains": {
+          1: "or 代表只要满足一个就行，这样就算学生证无效，只要不是午休也能进入。",
+          2: "这样变成了「学生证有效，而且刚好是午休时间」才能进入，和题目要求相反。",
+          3: "这样变成了「学生证无效，而且是午休时间」才能进入，完全相反。"
+        }
       },
       {
         "q": "【if/elif/else】书局促销：消费满 RM 100 打 8 折，满 RM 50 打 9 折，其余原价。小明消费 RM 120，但以下程序只给了 9 折，错在哪里？\namount = 120\nif amount >= 50:\n    discount = 0.9\nelif amount >= 100:\n    discount = 0.8\nelse:\n    discount = 1.0",
@@ -904,7 +1124,12 @@
           "不应该用 elif，要用两个 else"
         ],
         "answer": 0,
-        "explain": "因为 120 >= 50 为 True，程序进入第一个分支就结束了，永远不会检查下面的 elif。条件判断应从严格（大）到宽松（小）排列。"
+        "explain": "因为 120 >= 50 为 True，程序进入第一个分支就结束了，永远不会检查下面的 elif。条件判断应从严格（大）到宽松（小）排列。",
+        "wrongExplains": {
+          1: "折扣 0.8 和 0.9 本来就是小数（float），不需要用整数。",
+          2: "else 后面绝对不能写条件表达式，写了会报错：SyntaxError。",
+          3: "一个 if 结构里最多只能有一个 else。"
+        }
       },
       {
         "q": "【if/elif/else】执行以下代码，输出结果是什么？\nrm = 15\nif rm >= 20:\n    print(\"买套餐\")\nelse:\n    if rm >= 10:\n        print(\"买鸡饭\")\n    else:\n        print(\"买面包\")",
@@ -915,7 +1140,12 @@
           "买鸡饭 和 买面包"
         ],
         "answer": 1,
-        "explain": "15 >= 20 为 False，进入 else 分支；内层判断 15 >= 10 为 True，因此输出“买鸡饭”。"
+        "explain": "15 >= 20 为 False，进入 else 分支；内层判断 15 >= 10 为 True，因此输出“买鸡饭”。",
+        "wrongExplains": {
+          0: "15 没有达到 >= 20，所以不会执行「买套餐」。",
+          2: "进入 else 后，内层判断 15 >= 10 是 True，所以不会落入「买面包」。",
+          3: "内层的 if / else 只会执行其中一个分支，不会两个都打印。"
+        }
       },
       {
         "q": "【if/elif/else】在同一个条件结构中，关于 if、elif 和 else 的使用规则，哪项说法正确？",
@@ -926,7 +1156,12 @@
           "可以单独写 else 而不需要 if"
         ],
         "answer": 2,
-        "explain": "一个条件结构以 if 开头，中间可以有 0 个或多个 elif，最后最多有一个不带条件的 else。"
+        "explain": "一个条件结构以 if 开头，中间可以有 0 个或多个 elif，最后最多有一个不带条件的 else。",
+        "wrongExplains": {
+          0: "else 后面绝对不能写条件，写了会直接报错：SyntaxError。",
+          1: "elif 的数量没有限制，可以根据需要写很多个。",
+          3: "else 必须搭配前面的 if 使用，单独写 else 会直接报错：SyntaxError。"
+        }
       },
       {
         "q": "【if/elif/else】以下代码想判断密码是否正确，但运行报错 SyntaxError，原因是？\npwd = input(\"密码：\")\nif pwd = \"pinhwa123\":\n    print(\"登入成功\")",
@@ -937,7 +1172,12 @@
           "input() 不能存进 pwd"
         ],
         "answer": 0,
-        "explain": "在 if 条件中比较是否相等必须使用双等号 ==，单个等号 = 是赋值运算符，会导致语法错误。"
+        "explain": "在 if 条件中比较是否相等必须使用双等号 ==，单个等号 = 是赋值运算符，会导致语法错误。",
+        "wrongExplains": {
+          1: "Python 中单引号和双引号都可以用来定义字符串，语法完全正确。",
+          2: "if 条件下面的代码块必须缩进，去掉缩进反而会报错：IndentationError。",
+          3: "input() 的返回值完全可以存进变量 pwd。"
+        }
       },
       {
         "q": "【综合】某同学在校园咖啡厅买了两杯饮料，代码计算如下：\ncups = 2\nprice = 4.5\ntotal = cups * price\nif total >= 10:\n    total -= 1\nprint(f\"应付：RM {total:.2f}\")\n屏幕最终输出什么？",
@@ -948,7 +1188,12 @@
           "应付：RM 8.50"
         ],
         "answer": 1,
-        "explain": "total = 2 * 4.5 = 9.0，不满足 >= 10，所以不减 1。经 :.2f 格式化后输出“应付：RM 9.00”。"
+        "explain": "total = 2 * 4.5 = 9.0，不满足 >= 10，所以不减 1。经 :.2f 格式化后输出“应付：RM 9.00”。",
+        "wrongExplains": {
+          0: "2 * 4.5 = 9.0，没有满 10 元，所以不会执行 total -= 1。",
+          2: "f-string 中用了 :.2f 格式，一定会保留两位小数并补零，输出 RM 9.00。",
+          3: "2 * 4.5 是 9.0，既不是 8.5 也不会触发减 1。"
+        }
       },
       {
         "q": "【综合】某停车场的收费规则是前 1 小时 RM 2，超过 1 小时的部分每小时 RM 1.50（按整数小时计费）。用户输入小时数 h = 4，以下哪段代码能算出正确费用 RM 6.50？",
@@ -959,7 +1204,12 @@
           "fee = 2 * h - 1.5"
         ],
         "answer": 0,
-        "explain": "当 h = 4 (>1) 时，第 1 小时 RM 2，剩余 3 小时 × RM 1.50 = RM 4.50，合计 RM 6.50。"
+        "explain": "当 h = 4 (>1) 时，第 1 小时 RM 2，剩余 3 小时 × RM 1.50 = RM 4.50，合计 RM 6.50。",
+        "wrongExplains": {
+          1: "这样多算了第 1 小时的 1.50，代入 h = 4 会算出 RM 8.00（错）。",
+          2: "这样漏加了第 1 小时的 RM 2，代入 h = 4 只会算出 RM 4.50（错）。",
+          3: "代入 h = 4 会算出 8 - 1.5 = RM 6.50，但如果 h = 2 就会变成 4 - 1.5 = 2.50（正确应为 3.50），公式逻辑错误。"
+        }
       }
     ];
 
@@ -997,15 +1247,11 @@
         feedbackDiv.id = `feedback-${idx}`;
 
         item.options.forEach((opt, oIdx) => {
-          const label = document.createElement("label");
-          label.className = "option-label";
-          label.id = `opt-label-${idx}-${oIdx}`;
-
-          const radio = document.createElement("input");
-          radio.type = "radio";
-          radio.name = `q_${idx}`;
-          radio.value = String(oIdx);
-          radio.addEventListener("change", () => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-label";
+          btn.id = `opt-label-${idx}-${oIdx}`;
+          btn.addEventListener("click", () => {
             handleAnswer(idx, oIdx);
           });
 
@@ -1013,9 +1259,8 @@
           span.className = "option-text";
           span.innerHTML = `<strong>${LETTERS[oIdx]}.</strong> ${escapeHtml(opt)}`;
 
-          label.appendChild(radio);
-          label.appendChild(span);
-          optsDiv.appendChild(label);
+          btn.appendChild(span);
+          optsDiv.appendChild(btn);
         });
 
         card.appendChild(optsDiv);
@@ -1034,15 +1279,14 @@
       card.classList.remove("unanswered");
 
       item.options.forEach((_, oIdx) => {
-        const label = document.getElementById(`opt-label-${qIdx}-${oIdx}`);
-        const radio = label.querySelector("input");
-        radio.disabled = true;
-        label.classList.add("disabled-opt");
+        const btn = document.getElementById(`opt-label-${qIdx}-${oIdx}`);
+        btn.disabled = true;
+        btn.classList.add("disabled-opt");
 
         if (oIdx === item.answer) {
-          label.classList.add("correct-opt");
+          btn.classList.add("correct-opt");
         } else if (oIdx === selectedIdx && selectedIdx !== item.answer) {
-          label.classList.add("wrong-opt");
+          btn.classList.add("wrong-opt");
         }
       });
 
