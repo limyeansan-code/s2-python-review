@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>马来西亚华文独中 高中 Python 基础课｜while 与 Nested Loop 互动教学</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .code-font {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    /* 平滑切换动画 */
+    .fade-in {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- 顶部标题栏 -->
+  <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-700 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <span class="inline-block bg-blue-500/30 border border-blue-300/30 text-blue-100 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-1">
+          马来西亚华文独中・高中电脑课
+        </span>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Python 基础课｜while 循环与 Nested Loop</h1>
+      </div>
+      <div class="text-sm text-blue-100 flex items-center gap-2">
+        <span class="bg-white/10 px-3 py-1.5 rounded-lg font-medium">含学生卡点 + 随堂快问</span>
+      </div>
+    </div>
+
+    <!-- 单元导航标签栏 -->
+    <div class="bg-blue-950/50 border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-2 sm:px-4 overflow-x-auto">
+        <nav class="flex space-x-1 py-2 min-w-max" id="unit-nav">
+          <!-- 由 JS 动态生成 -->
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-grow">
+    <div id="lesson-container" class="fade-in">
+      <!-- 由 JS 动态渲染 -->
+    </div>
+
+    <!-- 底部翻页控制 -->
+    <div class="mt-8 flex items-center justify-between gap-4 border-t border-slate-200 pt-6">
+      <button id="prev-btn" onclick="changeUnit(-1)" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 active:scale-95 transition disabled:opacity-40 disabled:cursor-not-allowed shadow-sm">
+        ← 上一单元
+      </button>
+      <div id="unit-indicator" class="text-sm font-semibold text-slate-500">1 / 2</div>
+      <button id="next-btn" onclick="changeUnit(1)" class="px-5 py-2.5 rounded-xl bg-blue-700 text-white font-semibold hover:bg-blue-800 active:scale-95 transition disabled:opacity-40 disabled:cursor-not-allowed shadow-sm">
+        下一单元 →
+      </button>
+    </div>
+  </main>
+
+  <footer class="text-center text-slate-500 text-xs py-6 border-t border-slate-200 bg-white mt-8">
+    离线互动教学简报 <span class="code-font font-semibold">while_loop_lesson.html</span> ｜ 建议投影讲解后，让学生刻意体验一次「忘记更新变量」再按 Ctrl+C 停止
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 2 大教学单元数据：while 循环基础 & Nested while loop 嵌套循环
+    // =========================================================================
+    const UNITS = [
+      {
+        id: 0,
+        shortTitle: "1. while 循环基础",
+        title: "单元一：while 循环与无限循环防呆",
+        quizRange: "单层条件循环・生活类比：反复刷卡直到密码正确 / 存钱直到够买球鞋",
+        summary: "当你「不知道要重复几次，只知道什么时候该停下来」时，就用 while 循环！条件为 True 就继续，条件变 False 就停。",
+        concepts: [
+          {
+            heading: "while 循环三要素：初值 → 条件 → 更新",
+            desc: "写 while 循环时一定要备齐三件事：① 循环前设定初始变量；② while 后写继续执行的条件；③ 循环体里更新变量让条件有机会变成 False。",
+            stuckPoint: "最经典的卡点！忘记写 i += 1（更新变量），或者把 i += 1 的缩进漏在循环外面，导致条件永远是 True，程序陷入「无限循环（死循环）」卡死！",
+            code: `# 三要素齐全：倒数 3 次
+count = 3                # ① 初始值
+while count > 0:         # ② 条件（为 True 就继续）
+    print(f"倒数 {count}...")
+    count -= 1           # ③ 更新变量（漏掉就会死循环！）
+
+print("出发！")`,
+            output: `倒数 3...
+倒数 2...
+倒数 1...
+出发！`
+          },
+          {
+            heading: "while True + if + break（输入验证与猜数字）",
+            desc: "在食堂点餐或输入密码时，可以先用 while True 开启循环，再在 if 条件成立时用 break 提前跳出。",
+            stuckPoint: "学生常疑惑：在 while 里写了 if，那 if 里面的 break 到底是跳出 if 还是跳出 while？记住：if 不是循环！break 永远会直接跳出它所在的 while 循环。",
+            code: `# 模拟输入密码（最多试到答对为止）
+tries = 0
+while True:
+    tries += 1
+    pwd = "123"          # 模拟学生第 1 次就输入正确
+    if pwd == "123":
+        print(f"第 {tries} 次登入成功！")
+        break            # 直接跳出 while True 循环
+    print("密码错误，请重试")`,
+            output: `第 1 次登入成功！`
+          },
+          {
+            heading: "continue 跳过这一圈（小心更新变量位置！）",
+            desc: "continue 会立刻跳过后面剩下的代码，直接回到 while 条件重新判断下一圈。",
+            stuckPoint: "高危卡点！如果把 i += 1 写在 continue 后面，当触发 continue 时 i += 1 会被跳过，i 永远停在同一个数字，直接变成无限循环！",
+            code: `# 正确示范：先 i += 1，再判断 continue
+i = 0
+while i < 4:
+    i += 1
+    if i == 2:
+        continue         # 跳过数字 2，直接进下一圈
+    print(i, end=" ")`,
+            output: `1 3 4 `
+          }
+        ],
+        traps: [
+          "写完 <code>while</code> 先检查：<strong>循环体里面有没有更新条件变量？</strong>漏掉 <code>i += 1</code> 就会无限循环（按 <code>Ctrl + C</code> 强行停止）。",
+          "在 <code>while</code> 里的 <code>if</code> 中写 <code>break</code>，跳出的是 <strong><code>while</code> 循环</strong>（<code>if</code> 不是循环）。",
+          "使用 <code>continue</code> 时，<strong>更新变量（如 <code>i += 1</code>）要写在 <code>continue</code> 前面</strong>，否则容易卡死。"
+        ],
+        practices: [
+          {
+            q: "执行以下 while 循环，如果小明忘记写 count -= 1，会发生什么？\ncount = 3\nwhile count > 0:\n    print(count)",
+            options: ["印出 3 后自动停止", "陷入无限循环，不断印出 3", "报错 SyntaxError"],
+            answer: 1,
+            explain: "count 永远是 3，条件 count > 0 永远为 True，因此会无限印出 3（死循环）。",
+            wrongExplains: {
+              0: "没有 count -= 1 更新变量，count 不会变小，循环不会自己停下来。",
+              2: "这段代码语法完全合法，不会报 SyntaxError，而是运行时陷入无限循环。"
+            }
+          },
+          {
+            q: "在 while 循环里面有一个 if 判断，if 里面写了 break，这个 break 会跳出什么？",
+            options: ["只跳出 if，继续跑 while", "直接跳出整个 while 循环", "报错（break 不能写在 if 里）"],
+            answer: 1,
+            explain: "if 不是循环结构，break 会直接跳出包住它的那一层 while 循环。",
+            wrongExplains: {
+              0: "if 本身不是循环，break 专门用来跳出循环，所以它会直接结束 while。",
+              2: "break 通常就是搭配 if 条件一起使用的，完全合法，不会报错。"
+            }
+          },
+          {
+            q: "执行以下代码，屏幕会输出什么？\ni = 0\nwhile i < 4:\n    i += 1\n    if i == 3:\n        continue\n    print(i, end=\" \")",
+            options: ["1 2", "1 2 4", "0 1 2 4"],
+            answer: 1,
+            explain: "i 先加 1 再判断：i 为 1、2、4 时打印；i 为 3 时执行 continue 跳过打印。",
+            wrongExplains: {
+              0: "continue 只会跳过「当前这一圈」（i == 3），不会像 break 那样结束整个循环，所以 4 还是会印出来。",
+              2: "进入循环后先执行了 i += 1，所以第一个印出来的数字是 1 而不是 0。"
+            }
+          },
+          {
+            q: "如果在 while 循环中把 i += 1 不小心写在了 if i == 2: continue 的「后面」，当 i 等于 2 时会发生什么？",
+            options: ["正常跳过 2 并继续到 3", "i 永远停在 2，陷入无限循环", "程序直接退出循环"],
+            answer: 1,
+            explain: "每次 i == 2 就触发 continue，直接跳过后面的 i += 1 回到循环开头，i 永远不会变成 3，导致死循环。",
+            wrongExplains: {
+              0: "continue 会跳过它后面剩下的代码，包括写在后面的 i += 1。",
+              2: "跳过当前圈的是 continue，不是 break，所以不会退出循环。"
+            }
+          },
+          {
+            q: "以下哪个场景最适合用 while 循环，而不是 for 循环？",
+            options: [
+              "打印 1 到 10 的数字",
+              "让用户输入密码，直到输入正确为止",
+              "打印 5 行 5 列的星号正方形"
+            ],
+            answer: 1,
+            explain: "不知道用户会猜几次密码，只知道「猜对就停」，这是 while 循环最擅长的场景。",
+            wrongExplains: {
+              0: "次数明确知道是 10 次，用 for i in range(1, 11) 最简洁。",
+              2: "行列数都固定是 5，用双重 for 循环最直观。"
+            }
+          }
+        ]
+      },
+      {
+        id: 1,
+        shortTitle: "2. Nested while",
+        title: "单元二：Nested while Loop（嵌套循环）",
+        quizRange: "双重 while 循环・生活类比：自动售货机 / 多轮猜数字游戏",
+        summary: "在 while 循环里再包一个 while 循环！最重要的铁律只有一条：内层循环变量必须在「外层循环里面」每次重新归零/重置！",
+        concepts: [
+          {
+            heading: "第一大坑：内层变量 col = 1 一定要重置！",
+            desc: "和 nested for 自动重置不同，while 循环不会帮你把内层计数器变回初始值！每次外层进入新的一行，都要手动把 col 重新设回 1。",
+            stuckPoint: "90% 初学者踩的坑！把 col = 1 写在外层循环「外面」——第 1 行正常印出 3 颗星后，col 变成了 4；到第 2 行时 col <= 3 已经是 False，结果第 2、3 行什么都印不出来！",
+            code: `# 正确示范：col = 1 写在外层 while 里面！
+row = 1
+while row <= 2:
+    col = 1              # 关键！每一行开始都要重置 col = 1
+    while col <= 3:
+        print("★", end=" ")
+        col += 1
+    print()              # 换行（对齐内层 while）
+    row += 1             # 外层更新（对齐内层 while）`,
+            output: `★ ★ ★ 
+★ ★ ★ `
+          },
+          {
+            heading: "缩进与更新位置（row += 1 放哪？）",
+            desc: "外层变量 row += 1 必须对齐内层 while（放在内层循环外面），内层变量 col += 1 则缩进在内层 while 里面。",
+            stuckPoint: "如果手误把 row += 1 缩进了内层 while 里面，它每印一颗星就会加 1，外层次数直接乱套；如果漏写 row += 1，外层会变成无限循环！",
+            code: `# 直角三角形（4 行）
+row = 1
+while row <= 4:
+    col = 1
+    while col <= row:    # 第 row 行印 row 个
+        print("*", end=" ")
+        col += 1
+    print()
+    row += 1`,
+            output: `* 
+* * 
+* * * 
+* * * * `
+          },
+          {
+            heading: "Nested while 中的 break 只跳出内层！",
+            desc: "在多轮猜数字游戏或售货机程序中，内层负责单次尝试，外层负责询问「要不要再玩一局」。",
+            stuckPoint: "以为内层触发 break 会把整台游戏直接关掉；其实 break 只会结束「内层那一层」，外层会继续执行后面的代码（进入下一轮或下一行）。",
+            code: `round_num = 1
+while round_num <= 2:
+    step = 1
+    while step <= 3:
+        if step == 2:
+            break        # 只跳出内层 while！
+        print(f"第{round_num}轮-步骤{step}")
+        step += 1
+    round_num += 1`,
+            output: `第1轮-步骤1
+第2轮-步骤1`
+          }
+        ],
+        traps: [
+          "<strong>内层变量必须在外层循环里面重置！</strong>把 <code>col = 1</code> 放在外层外面，通常只会印出第 1 行。",
+          "<code>row += 1</code> 放在外层循环内（和内层 <code>while</code> 对齐）；<code>col += 1</code> 放在内层循环内。",
+          "在双重 <code>while</code> 里，内层的 <code>break</code> <strong>只会跳出内层循环</strong>，外层依然会继续跑下一圈。"
+        ],
+        practices: [
+          {
+            q: "打印 3 行 3 列星号时，如果把 col = 1 不小心写在了「外层 while 外面」，屏幕会印出什么？",
+            options: ["3 行，每行 3 颗星", "只有第 1 行印出 3 颗星，后面 2 行是空的", "无限循环"],
+            answer: 1,
+            explain: "第 1 行结束后 col 变成 4；第 2、3 行没有重置 col = 1，所以 col <= 3 为 False，内层不再执行。",
+            wrongExplains: {
+              0: "没有把 col = 1 放进外层循环里面重置，第 2 和第 3 行不会进入内层循环。",
+              2: "外层 row += 1 仍然会执行，所以不会无限循环，只是第 2、3 行变成空行。"
+            }
+          },
+          {
+            q: "在双重 while 循环中，col += 1 和 row += 1 分别应该放在哪里？",
+            options: [
+              "两个都放在内层 while 里面",
+              "col += 1 放内层 while 里面；row += 1 放外层 while 里面（对齐内层 while）",
+              "两个都放在外层 while 外面"
+            ],
+            answer: 1,
+            explain: "col 控制每行内的列数，在内层更新；row 控制行数，必须等内层整行印完后在外层更新。",
+            wrongExplains: {
+              0: "如果 row += 1 也放进内层，每印一格 row 就会加 1，行数会彻底算错。",
+              2: "两个都放外面会导致条件永远不变，直接陷入无限循环。"
+            }
+          },
+          {
+            q: "双重 while 循环中，如果内层循环里的 if 触发了 break，程序接下来会做什么？",
+            options: ["直接结束整个程序（两层都跳出）", "只跳出内层 while，继续执行外层 while 剩下的代码", "重新从第 1 行开始运行"],
+            answer: 1,
+            explain: "break 永远只跳出「最靠近它的那一层循环」，因此外层循环仍会继续。",
+            wrongExplains: {
+              0: "单个 break 不会同时跳出两层循环。",
+              2: "break 不会让程序从头重新运行，而是跳出内层后接着往下跑外层。"
+            }
+          },
+          {
+            q: "用双重 while 打印 4 行直角三角形（第 1 行 1 颗星，第 4 行 4 颗星），内层循环条件应该怎么写？",
+            options: ["while col <= 4:", "while col <= row:", "while col < 1:"],
+            answer: 1,
+            explain: "让内层上限跟着外层变量 row 变化（col 从 1 开始，col <= row），第几行就会印几颗星。",
+            wrongExplains: {
+              0: "固定 <= 4 会印出 4×4 的正方形，而不是直角三角形。",
+              2: "col 从 1 开始时，col < 1 一开始就是 False，什么都不会印。"
+            }
+          },
+          {
+            q: "以下哪句话最准确地说明了 nested while 和 nested for 的最大区别？",
+            options: [
+              "nested while 的内层变量需要自己手动重置，nested for 会自动从 range 开头重新跑",
+              "nested while 不能使用 break",
+              "nested while 只能用来打印文字，不能做数学运算"
+            ],
+            answer: 0,
+            explain: "这是学生从 nested for 转到 nested while 时最容易忽略的核心差异。",
+            wrongExplains: {
+              1: "nested while 完全可以使用 break（且同样只跳出所在的那一层）。",
+              2: "nested while 可以做任何数学运算和逻辑处理。"
+            }
+          }
+        ]
+      }
+    ];
+
+    let currentUnit = 0;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderNav() {
+      const nav = document.getElementById("unit-nav");
+      nav.innerHTML = "";
+      UNITS.forEach((u, idx) => {
+        const btn = document.createElement("button");
+        const active = idx === currentUnit;
+        btn.className = `px-3.5 py-1.5 rounded-lg text-sm font-semibold transition whitespace-nowrap ${
+          active
+            ? "bg-white text-blue-900 shadow-sm"
+            : "text-blue-100 hover:bg-white/10"
+        }`;
+        btn.textContent = u.shortTitle;
+        btn.onclick = () => {
+          currentUnit = idx;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+        nav.appendChild(btn);
+      });
+    }
+
+    function render() {
+      renderNav();
+      const u = UNITS[currentUnit];
+      const container = document.getElementById("lesson-container");
+
+      container.classList.remove("fade-in");
+      void container.offsetWidth;
+      container.classList.add("fade-in");
+
+      let conceptsHtml = u.concepts.map((c, cIdx) => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-5">
+          <div class="px-5 py-4 border-b border-slate-100">
+            <h3 class="text-lg font-bold text-slate-900">${cIdx + 1}. ${escapeHtml(c.heading)}</h3>
+            <p class="text-slate-600 text-sm mt-1">${escapeHtml(c.desc)}</p>
+            ${c.stuckPoint ? `
+            <div class="mt-3 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5 text-sm text-rose-800 flex items-start gap-2">
+              <span class="shrink-0 font-bold">🚨 学生卡点：</span>
+              <span>${escapeHtml(c.stuckPoint)}</span>
+            </div>` : ""}
+          </div>
+          <div class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-800">
+            <div class="bg-slate-900 text-slate-100 p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-blue-300 uppercase tracking-wider">Python 代码</span>
+              </div>
+              <pre class="code-font text-sm leading-relaxed overflow-x-auto"><code>${escapeHtml(c.code)}</code></pre>
+            </div>
+            <div class="bg-slate-950 text-emerald-400 p-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">运行输出</span>
+                  <button onclick="toggleOutput('out-${u.id}-${cIdx}', this)" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-md transition">
+                    隐藏结果
+                  </button>
+                </div>
+                <pre id="out-${u.id}-${cIdx}" class="code-font text-sm leading-relaxed overflow-x-auto whitespace-pre-wrap">${escapeHtml(c.output)}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      let trapsHtml = u.traps.map(t => `<li class="flex items-start gap-2"><span class="text-amber-600 font-bold">•</span><span>${t}</span></li>`).join("");
+
+      let practicesHtml = u.practices.map((p, pIdx) => {
+        const opts = p.options.map((opt, oIdx) => `
+          <button onclick="checkPractice(${pIdx}, ${oIdx}, ${p.answer})"
+                  id="prac-${pIdx}-opt-${oIdx}"
+                  class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-blue-50 hover:border-blue-400 transition code-font text-sm font-medium">
+            ${["A", "B", "C"][oIdx]}. ${escapeHtml(opt)}
+          </button>
+        `).join("");
+        return `
+          <div class="bg-white rounded-xl p-4 border border-indigo-100 shadow-sm">
+            <p class="text-slate-800 font-semibold text-sm mb-2.5 whitespace-pre-wrap"><span class="text-indigo-600 font-bold mr-1">Q${pIdx + 1}.</span>${escapeHtml(p.q)}</p>
+            <div class="grid gap-2 sm:grid-cols-3 mb-2">
+              ${opts}
+            </div>
+            <div id="prac-feedback-${pIdx}" class="hidden text-sm rounded-lg p-3 mt-2"></div>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">${escapeHtml(u.quizRange)}</span>
+          </div>
+          <h2 class="text-2xl font-extrabold text-slate-900 mb-2">${escapeHtml(u.title)}</h2>
+          <p class="text-slate-600">${escapeHtml(u.summary)}</p>
+        </div>
+
+        ${conceptsHtml}
+
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 mb-6">
+          <h3 class="text-base font-bold text-amber-900 mb-2 flex items-center gap-2">
+            <span>⚠️</span> 测验常见陷阱（重点提醒）
+          </h3>
+          <ul class="text-sm text-amber-900 space-y-1.5">
+            ${trapsHtml}
+          </ul>
+        </div>
+
+        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5">
+          <h3 class="text-base font-bold text-indigo-900 mb-3">💡 随堂快问（共 5 题，点击选项立刻看答案）</h3>
+          <div class="space-y-4">
+            ${practicesHtml}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("unit-indicator").textContent = `${currentUnit + 1} / ${UNITS.length}`;
+      document.getElementById("prev-btn").disabled = currentUnit === 0;
+      document.getElementById("next-btn").disabled = currentUnit === UNITS.length - 1;
+    }
+
+    function toggleOutput(id, btn) {
+      const el = document.getElementById(id);
+      if (el.classList.contains("hidden")) {
+        el.classList.remove("hidden");
+        btn.textContent = "隐藏结果";
+      } else {
+        el.classList.add("hidden");
+        btn.textContent = "显示结果";
+      }
+    }
+
+    function checkPractice(pIdx, selected, correct) {
+      const u = UNITS[currentUnit];
+      const p = u.practices[pIdx];
+      const fb = document.getElementById(`prac-feedback-${pIdx}`);
+      const letters = ["A", "B", "C"];
+      [0, 1, 2].forEach(i => {
+        const b = document.getElementById(`prac-${pIdx}-opt-${i}`);
+        b.classList.remove("bg-emerald-100", "border-emerald-500", "text-emerald-900", "bg-red-100", "border-red-400", "text-red-900");
+        if (i === correct) {
+          b.classList.add("bg-emerald-100", "border-emerald-500", "text-emerald-900");
+        } else if (i === selected && selected !== correct) {
+          b.classList.add("bg-red-100", "border-red-400", "text-red-900");
+        }
+      });
+
+      fb.classList.remove("hidden", "bg-emerald-100", "text-emerald-900", "bg-red-100", "text-red-900");
+      if (selected === correct) {
+        fb.classList.add("bg-emerald-100", "text-emerald-900");
+        fb.innerHTML = `<strong>✅ 答对了！</strong> ${escapeHtml(p.explain)}`;
+      } else {
+        fb.classList.add("bg-red-100", "text-red-900");
+        const wrongText = p.options[selected];
+        const rightText = p.options[correct];
+        const whyWrong = (p.wrongExplains && p.wrongExplains[selected])
+          ? p.wrongExplains[selected]
+          : `你选的「${letters[selected]}. ${wrongText}」不符合题意或运行结果有误。`;
+        fb.innerHTML = `
+          <div><strong>❌ 答错了！</strong></div>
+          <div class="mt-1"><strong>为什么错：</strong>${escapeHtml(whyWrong)}</div>
+          <div class="mt-1"><strong>正确答案：</strong>${letters[correct]}. ${escapeHtml(rightText)}</div>
+          <div class="mt-1"><strong>核心解析：</strong>${escapeHtml(p.explain)}</div>
+        `;
+      }
+    }
+
+    function changeUnit(delta) {
+      const next = currentUnit + delta;
+      if (next >= 0 && next < UNITS.length) {
+        currentUnit = next;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    window.onload = function () {
+      render();
+    };
+  </script>
+</body>
+</html>
