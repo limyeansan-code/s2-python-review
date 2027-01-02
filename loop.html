@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>马来西亚华文独中 高中 Python 基础课｜循环完整专题（for / while / Nested / break / continue / pass）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .code-font {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    /* 平滑切换动画 */
+    .fade-in {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- 顶部标题栏 -->
+  <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-700 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <span class="inline-block bg-blue-500/30 border border-blue-300/30 text-blue-100 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-1">
+          马来西亚华文独中・高中电脑课
+        </span>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Python 循环完整专题｜for、while、Nested 与流程控制</h1>
+      </div>
+      <div class="text-sm text-blue-100 flex items-center gap-2">
+        <span class="bg-white/10 px-3 py-1.5 rounded-lg font-medium">5 大单元・25 题随堂快问</span>
+      </div>
+    </div>
+
+    <!-- 单元导航标签栏 -->
+    <div class="bg-blue-950/50 border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-2 sm:px-4 overflow-x-auto">
+        <nav class="flex space-x-1 py-2 min-w-max" id="unit-nav">
+          <!-- 由 JS 动态生成 -->
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-grow">
+    <div id="lesson-container" class="fade-in">
+      <!-- 由 JS 动态渲染 -->
+    </div>
+
+    <!-- 底部翻页控制 -->
+    <div class="mt-8 flex items-center justify-between gap-4 border-t border-slate-200 pt-6">
+      <button id="prev-btn" onclick="changeUnit(-1)" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 active:scale-95 transition disabled:opacity-40 disabled:cursor-not-allowed shadow-sm">
+        ← 上一单元
+      </button>
+      <div id="unit-indicator" class="text-sm font-semibold text-slate-500">1 / 5</div>
+      <button id="next-btn" onclick="changeUnit(1)" class="px-5 py-2.5 rounded-xl bg-blue-700 text-white font-semibold hover:bg-blue-800 active:scale-95 transition disabled:opacity-40 disabled:cursor-not-allowed shadow-sm">
+        下一单元 →
+      </button>
+    </div>
+  </main>
+
+  <footer class="text-center text-slate-500 text-xs py-6 border-t border-slate-200 bg-white mt-8">
+    离线互动教学简报 <span class="code-font font-semibold">loop_complete_lesson.html</span> ｜ 建议教师投影讲解后，再让学生动手修改边界值与控制关键字
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 5 大教学单元数据：for / Nested for / while / Nested while / break・continue・pass
+    // =========================================================================
+    const UNITS = [
+      {
+        id: 0,
+        shortTitle: "1. for 循环基础",
+        title: "单元一：for 循环与 range() 掌控次数",
+        quizRange: "单层计数循环・生活类比：操场跑圈 / 派传单",
+        summary: "当你已经知道要重复做几次时，用 for 循环配合 range() 最简洁清晰。记住口诀：含头不含尾。",
+        concepts: [
+          {
+            heading: "range(start, stop, step) 含头不含尾",
+            desc: "range() 用来产生一串整数。一个参数时从 0 开始；两个参数时从 start 到 stop-1；第三个参数 step 控制步长。",
+            stuckPoint: "常以为 range(1, 5) 会跑出 1, 2, 3, 4, 5（实际只会到 4）；写倒数 range(5, 0) 却忘了加步长 -1，结果什么都不打印。",
+            code: `# 1. 只有一个参数：从 0 开始，跑 3 次
+for i in range(3):
+    print("加油！", i)
+
+# 2. 两个参数：含头不含尾 (1 到 4)
+for n in range(1, 5):
+    print(n, end=" ")
+print()  # 换行
+
+# 3. 倒数必须加负步长 -1
+for c in range(3, 0, -1):
+    print(f"倒数 {c}...")`,
+            output: `加油！ 0
+加油！ 1
+加油！ 2
+1 2 3 4 
+倒数 3...
+倒数 2...
+倒数 1...`
+          },
+          {
+            heading: "累加器 total = 0 一定要放在循环外面！",
+            desc: "统计班级总分、食堂总消费或 1 加到 5 时，需要一个变量先从 0 开始接住每次加进来的数字。",
+            stuckPoint: "学生常把 total = 0 写进 for 循环里面，结果每一圈都把前面的总和清零，最后印出来的永远只有最后一个数字。",
+            code: `# 正确示范：total = 0 放在外面
+total = 0
+for i in range(1, 6):   # 1, 2, 3, 4, 5
+    total += i
+print(f"1 加到 5 的总和是：{total}")
+
+# 遍历字符串（校园点名牌/单词拼写）
+for ch in "PY":
+    print("字母：", ch)`,
+            output: `1 加到 5 的总和是：15
+字母： P
+字母： Y`
+          }
+        ],
+        traps: [
+          "<code>for i in range(1, 5):</code> 只会产生 <code>1, 2, 3, 4</code>，<strong>不包含 5</strong>！想包含 5 必须写 <code>range(1, 6)</code>。",
+          "<code>for</code> 行尾<strong>要有冒号 <code>:</code></strong>，循环体里的每一行都要统一缩进（通常 4 个空格）。",
+          "把 <code>print(total)</code> 缩进在循环里面时，每一圈都会印一次中间过程；只想看最终总和，要取消缩进放到循环外面。"
+        ],
+        practices: [
+          {
+            q: "执行 for i in range(1, 5): print(i, end=\" \") 会输出什么？",
+            options: ["1 2 3 4 5", "1 2 3 4", "0 1 2 3 4"],
+            answer: 1,
+            explain: "range(start, stop) 遵循「含头不含尾」，从 1 开始到 5 的前一个数字 4 结束。",
+            wrongExplains: {
+              0: "range(1, 5) 不包含结束值 5，想印到 5 必须写成 range(1, 6)；实际只会输出：1 2 3 4。",
+              2: "这里已经指定了起点 start = 1，所以不会从 0 开始；实际会输出：1 2 3 4。"
+            }
+          },
+          {
+            q: "小明想计算 1 到 4 的总和，却把 total = 0 写在了 for 循环里面，最后 print(total) 会输出什么？",
+            options: ["10", "4", "0"],
+            answer: 1,
+            explain: "每一圈循环都会把 total 重新归零，最后一圈 i = 4，total 变成 0 + 4 = 4。",
+            wrongExplains: {
+              0: "因为 total = 0 被放在了循环里面，前面加的 1、2、3 都被清零覆盖了，拿不到总和 10。",
+              2: "每一圈归零后还会执行 total += i，最后一圈加了 4，所以最终结果是 4 而不是 0。"
+            }
+          },
+          {
+            q: "想在屏幕上倒数输出 3、2、1，以下哪段代码正确？",
+            options: ["for i in range(3, 0): print(i)", "for i in range(3, 0, -1): print(i)", "for i in range(3, 1, -1): print(i)"],
+            answer: 1,
+            explain: "倒数必须加上负步长 -1；range(3, 0, -1) 从 3 开始减 1，到 0 的前一个数字 1 结束。",
+            wrongExplains: {
+              0: "没有写步长 -1 时，默认步长是 +1，从 3 往上走不可能走到 0，所以什么都不会输出。",
+              2: "因为「含头不含尾」，range(3, 1, -1) 不会包含 1，实际只会输出 3 和 2。"
+            }
+          },
+          {
+            q: "执行 for i in range(2, 10, 2): 一共会循环几次？",
+            options: ["4 次", "5 次", "8 次"],
+            answer: 0,
+            explain: "从 2 开始每次加 2，且小于 10，产生的数字是 2、4、6、8，共 4 次。",
+            wrongExplains: {
+              1: "10 是结束边界，range 不包含 10，所以不会跑到第 5 次（2, 4, 6, 8 共 4 次）。",
+              2: "步长 step = 2 表示每次跳过一个数，不是逐个加 1，所以不会循环 8 次。"
+            }
+          },
+          {
+            q: "哪段代码会导致「每一圈都印出中间总和」，而不是只印最后的总和？",
+            options: [
+              "total = 0 写在 for 外面，print(total) 写在外面",
+              "total = 0 写在 for 外面，print(total) 缩进在 for 里面",
+              "print(\"总和\") 写在 total += i 之前且不缩进"
+            ],
+            answer: 1,
+            explain: "只要 print(total) 缩进在 for 循环体内，它就会跟着循环每一圈执行一次。",
+            wrongExplains: {
+              0: "print(total) 写在外面不缩进时，只会等循环全部结束后印出 1 次最终总和。",
+              2: "不缩进就不会跟着循环重复执行，而且在累加之前印也不会得到最终总和。"
+            }
+          }
+        ]
+      },
+      {
+        id: 1,
+        shortTitle: "2. Nested for",
+        title: "单元二：Nested for Loop（嵌套循环）",
+        quizRange: "双层计数循环・生活类比：时钟的时针与分针 / 班级座位表",
+        summary: "一个 for 循环里面再包着另一个 for 循环。记住口诀：外层走 1 步，内层完整走 1 圈。",
+        concepts: [
+          {
+            heading: "外层控制「行 (row)」，内层控制「列 (col)」",
+            desc: "就像教室里的座位表：先固定坐在第 1 排（外层），从第 1 号数到第 3 号（内层）；数完一排，换行，再轮到第 2 排。",
+            stuckPoint: "三大高频卡点：① 内层变量名也用 i，把外层变量覆盖搞乱；② 忘记在内层循环结束后补一个空的 print() 换行，所有图案挤成一长条；③ 把空 print() 多缩进了一层，变成每个图案都换行。",
+            code: `# 打印 2 行 3 列的星号矩阵
+for row in range(2):       # 外层：控制行数 (0, 1)
+    for col in range(3):   # 内层：控制每行几个 (0, 1, 2)
+        print("★", end=" ")
+    print()                # 关键！每行印完才换行（对齐内层 for）`,
+            output: `★ ★ ★ 
+★ ★ ★ `
+          },
+          {
+            heading: "经典图形：直角三角形（内层跟着外层变）",
+            desc: "想让第 1 行印 1 颗星、第 2 行印 2 颗星，只要让内层的 range() 依赖外层变量 row 就行。",
+            stuckPoint: "常把内层写成 range(row)，忘记 range 从 0 开始且不含尾——导致第 1 行印出 0 颗星（空一行）。正确写法是 range(row + 1) 或让外层从 1 开始。",
+            code: `# 打印 4 层直角三角形
+for row in range(1, 5):       # row = 1, 2, 3, 4
+    for col in range(row):    # 第 row 行就印 row 个
+        print("*", end=" ")
+    print()`,
+            output: `* 
+* * 
+* * * 
+* * * * `
+          },
+          {
+            heading: "实战应用：迷你乘法表",
+            desc: "利用嵌套循环可以轻松印出乘法表，或列出食堂「主食 × 饮料」的所有套餐组合。",
+            stuckPoint: "在 nested loop 里使用 break 时，学生常以为会跳出全部两层循环；实际 break 只会跳出它所在的那一层（内层）。",
+            code: `# 迷你乘法表 (1~3)
+for i in range(1, 4):
+    for j in range(1, 4):
+        print(f"{i}x{j}={i*j}", end="  ")
+    print()`,
+            output: `1x1=1  1x2=2  1x3=3  
+2x1=2  2x2=4  2x3=6  
+3x1=3  3x2=6  3x3=9  `
+          }
+        ],
+        traps: [
+          "<strong>变量名不要撞车！</strong>外层用 <code>i</code> 或 <code>row</code>，内层就用 <code>j</code> 或 <code>col</code>。",
+          "<strong>空 <code>print()</code> 的缩进位置决定排版！</strong>对齐内层 <code>for</code>（外层内）才是每行结束换一次行。",
+          "在内层循环里写 <code>break</code>，<strong>只会跳出内层循环</strong>，外层循环会继续跑下一圈。"
+        ],
+        practices: [
+          {
+            q: "外层 for row in range(3): 里包着内层 for col in range(4):，内层里的 print() 一共会执行几次？",
+            options: ["7 次", "12 次", "4 次"],
+            answer: 1,
+            explain: "总执行次数 = 外层次数 × 内层次数 = 3 × 4 = 12 次。",
+            wrongExplains: {
+              0: "嵌套循环是「乘法」关系而不是加法，不是 3 + 4 = 7 次；外层每走 1 圈，内层都会完整跑 4 次。",
+              2: "外层会跑 3 圈，每圈内层跑 4 次，所以一共是 12 次而不是 4 次。"
+            }
+          },
+          {
+            q: "想打印 3 行 3 列的星号矩阵，但小明忘记写内层循环后的空 print()，屏幕会变成什么样？",
+            options: ["变成 3 行，每行 3 颗星", "9 颗星全部挤在同一行", "报错 IndentationError"],
+            answer: 1,
+            explain: "因为内层使用了 end=\" \" 取消了换行，没有补上空 print() 的话，所有 9 颗星都会连在同一行。",
+            wrongExplains: {
+              0: "没有空 print() 换行，星号无法自动跳到下一行；实际会全部挤在同一行。",
+              2: "漏掉空 print() 不会导致语法或缩进错误，只是排版变成一整行。"
+            }
+          },
+          {
+            q: "如果把空 print() 不小心缩进到了「内层循环里面」，3×2 的矩阵会变成什么排版？",
+            options: ["3 行，每行 2 颗星", "6 行，每行只有 1 颗星", "1 行，共 6 颗星"],
+            answer: 1,
+            explain: "空 print() 跟着内层每印一颗星就换行一次，结果变成一列竖排的 6 行星号。",
+            wrongExplains: {
+              0: "只有当空 print() 和内层 for 对齐（放在外层里、内层外）时，才会是 3 行每行 2 颗星。",
+              2: "因为内层每次都会执行空 print() 换行，所以不会全部挤在同一行。"
+            }
+          },
+          {
+            q: "在双重 for 循环中，如果在内层循环的 if 条件里执行了 break，会发生什么？",
+            options: ["同时结束外层和内层循环", "只跳出内层循环，外层继续跑下一圈", "程序直接报错终止"],
+            answer: 1,
+            explain: "break 永远只跳出「最靠近它的那一层循环」，因此外层循环仍会继续执行剩下的圈数。",
+            wrongExplains: {
+              0: "单个 break 不会同时跳出两层循环，它只会结束内层循环。",
+              2: "在循环内部使用 break 完全合法，不会报错。"
+            }
+          },
+          {
+            q: "想用 for i in range(4): 作为外层打印 1、2、3、4 颗星的直角三角形，内层应该怎么写？",
+            options: ["for j in range(i):", "for j in range(i + 1):", "for j in range(4):"],
+            answer: 1,
+            explain: "外层 i 依次是 0, 1, 2, 3；要印出 1, 2, 3, 4 颗星，内层必须写 range(i + 1)。",
+            wrongExplains: {
+              0: "i 从 0 开始，range(0) 什么都不会印，会导致第一行变成空行（只印出 0、1、2、3 颗星）。",
+              2: "内层固定 range(4) 会印出 4×4 的正方形，而不是三角形。"
+            }
+          }
+        ]
+      },
+      {
+        id: 2,
+        shortTitle: "3. while 循环基础",
+        title: "单元三：while 循环与无限循环防呆",
+        quizRange: "单层条件循环・生活类比：反复刷卡直到密码正确 / 存钱直到够买球鞋",
+        summary: "当你不知道要重复几次、只知道什么时候该停下来时，就用 while 循环。条件为 True 就继续，变 False 就停。",
+        concepts: [
+          {
+            heading: "while 循环三要素：初值 → 条件 → 更新",
+            desc: "写 while 循环时要备齐三件事：① 循环前设定初始变量；② while 后写继续执行的条件；③ 循环体里更新变量让条件有机会变成 False。",
+            stuckPoint: "最经典的卡点！忘记写 count -= 1（更新变量），或者把更新语句漏在循环外面，导致条件永远是 True，程序陷入「无限循环（死循环）」。",
+            code: `# 三要素齐全：倒数 3 次
+count = 3                # ① 初始值
+while count > 0:         # ② 条件（为 True 就继续）
+    print(f"倒数 {count}...")
+    count -= 1           # ③ 更新变量（漏掉就会死循环！）
+
+print("出发！")`,
+            output: `倒数 3...
+倒数 2...
+倒数 1...
+出发！`
+          },
+          {
+            heading: "while True + if + break（输入验证与猜数字）",
+            desc: "在食堂点餐或输入密码时，可以先用 while True 开启循环，再在 if 条件成立时用 break 提前跳出。",
+            stuckPoint: "学生常疑惑：在 while 里写了 if，那 if 里面的 break 到底是跳出 if 还是跳出 while？记住：if 不是循环，break 会直接跳出它所在的 while 循环。",
+            code: `# 模拟输入密码（最多试到答对为止）
+tries = 0
+while True:
+    tries += 1
+    pwd = "123"          # 模拟学生第 1 次就输入正确
+    if pwd == "123":
+        print(f"第 {tries} 次登入成功！")
+        break            # 直接跳出 while True 循环
+    print("密码错误，请重试")`,
+            output: `第 1 次登入成功！`
+          }
+        ],
+        traps: [
+          "写完 <code>while</code> 先检查：<strong>循环体里面有没有更新条件变量？</strong>漏掉 <code>i += 1</code> 就会无限循环（按 <code>Ctrl + C</code> 强行停止）。",
+          "在 <code>while</code> 里的 <code>if</code> 中写 <code>break</code>，跳出的是 <strong><code>while</code> 循环</strong>（<code>if</code> 不是循环）。",
+          "如果条件一开始就是 <code>False</code>（例如 <code>x = 10</code> 然后 <code>while x &lt; 5:</code>），循环体一次都不会执行。"
+        ],
+        practices: [
+          {
+            q: "执行以下 while 循环，如果小明忘记写 count -= 1，会发生什么？\ncount = 3\nwhile count > 0:\n    print(count)",
+            options: ["印出 3 后自动停止", "陷入无限循环，不断印出 3", "报错 SyntaxError"],
+            answer: 1,
+            explain: "count 一直是 3，条件 count > 0 一直为 True，因此会无限印出 3（死循环）。",
+            wrongExplains: {
+              0: "没有 count -= 1 更新变量，count 不会变小，循环不会自己停下来。",
+              2: "这段代码语法合法，不会报 SyntaxError，而是运行时陷入无限循环。"
+            }
+          },
+          {
+            q: "在 while 循环里面有一个 if 判断，if 里面写了 break，这个 break 会跳出什么？",
+            options: ["只跳出 if，继续跑 while", "直接跳出整个 while 循环", "报错（break 不能写在 if 里）"],
+            answer: 1,
+            explain: "if 不是循环结构，break 会直接跳出包住它的那一层 while 循环。",
+            wrongExplains: {
+              0: "if 本身不是循环，break 专门用来跳出循环，所以它会直接结束 while。",
+              2: "break 通常就是搭配 if 条件一起使用的，语法合法，不会报错。"
+            }
+          },
+          {
+            q: "以下哪个场景最适合用 while 循环，而不是 for 循环？",
+            options: [
+              "打印 1 到 10 的数字",
+              "让用户输入密码，直到输入正确为止",
+              "打印 5 行 5 列的星号正方形"
+            ],
+            answer: 1,
+            explain: "不知道用户会猜几次密码，只知道「猜对就停」，这是 while 循环最擅长的场景。",
+            wrongExplains: {
+              0: "次数明确知道是 10 次，用 for i in range(1, 11) 最简洁。",
+              2: "行列数都固定是 5，用双重 for 循环最直观。"
+            }
+          },
+          {
+            q: "已知 x = 10，执行 while x < 5: print(\"Hi\")，屏幕会显示什么？",
+            options: ["Hi", "什么都不显示", "无限印出 Hi"],
+            answer: 1,
+            explain: "进入 while 前先检查条件，10 < 5 一开始就是 False，循环体一次都不会执行。",
+            wrongExplains: {
+              0: "while 是先判断条件再执行，条件为 False 时不会执行。",
+              2: "条件是 False，不会进入循环，更不会无限循环。"
+            }
+          },
+          {
+            q: "运行 while 程序不小心陷入死循环时，在终端里通常按哪组快捷键强行停止？",
+            options: ["Ctrl + S", "Ctrl + C", "Ctrl + Z"],
+            answer: 1,
+            explain: "Ctrl + C 会发送中断信号（KeyboardInterrupt），用于停止正在运行或死循环的 Python 程序。",
+            wrongExplains: {
+              0: "Ctrl + S 是保存文件，不能停止正在运行的程序。",
+              2: "Ctrl + Z 是撤销编辑（在部分系统里是挂起任务），通常中断 Python 循环用 Ctrl + C。"
+            }
+          }
+        ]
+      },
+      {
+        id: 3,
+        shortTitle: "4. Nested while",
+        title: "单元四：Nested while Loop（嵌套循环）",
+        quizRange: "双重 while 循环・生活类比：自动售货机 / 多轮猜数字游戏",
+        summary: "在 while 循环里再包一个 while 循环。关键铁律：内层循环变量要在「外层循环里面」每次重新重置！",
+        concepts: [
+          {
+            heading: "第一大坑：内层变量 col = 1 要重置！",
+            desc: "和 nested for 自动重置不同，while 循环不会帮你把内层计数器变回初始值。每次外层进入新的一行，都要手动把 col 重新设回 1。",
+            stuckPoint: "高频大坑！把 col = 1 写在外层循环外面——第 1 行正常印出 3 颗星后，col 变成了 4；到第 2 行时 col <= 3 已经是 False，结果第 2、3 行什么都印不出来。",
+            code: `# 正确示范：col = 1 写在外层 while 里面！
+row = 1
+while row <= 2:
+    col = 1              # 关键！每一行开始都要重置 col = 1
+    while col <= 3:
+        print("★", end=" ")
+        col += 1
+    print()              # 换行（对齐内层 while）
+    row += 1             # 外层更新（对齐内层 while）`,
+            output: `★ ★ ★ 
+★ ★ ★ `
+          },
+          {
+            heading: "缩进与更新位置（row += 1 放哪？）",
+            desc: "外层变量 row += 1 要对齐内层 while（放在内层循环外面），内层变量 col += 1 则缩进在内层 while 里面。",
+            stuckPoint: "如果手误把 row += 1 缩进了内层 while 里面，每印一颗星 row 就会加 1，行数会乱套；如果漏写 row += 1，外层会变成无限循环。",
+            code: `# 直角三角形（4 行）
+row = 1
+while row <= 4:
+    col = 1
+    while col <= row:    # 第 row 行印 row 个
+        print("*", end=" ")
+        col += 1
+    print()
+    row += 1`,
+            output: `* 
+* * 
+* * * 
+* * * * `
+          }
+        ],
+        traps: [
+          "<strong>内层变量要在外层循环里面重置！</strong>把 <code>col = 1</code> 放在外层外面，通常只会印出第 1 行。",
+          "<code>row += 1</code> 放在外层循环内（和内层 <code>while</code> 对齐）；<code>col += 1</code> 放在内层循环内。",
+          "在双重 <code>while</code> 里，内层的 <code>break</code> <strong>只会跳出内层循环</strong>，外层依然会继续跑下一圈。"
+        ],
+        practices: [
+          {
+            q: "打印 3 行 3 列星号时，如果把 col = 1 不小心写在了「外层 while 外面」，屏幕会印出什么？",
+            options: ["3 行，每行 3 颗星", "只有第 1 行印出 3 颗星，后面 2 行是空的", "无限循环"],
+            answer: 1,
+            explain: "第 1 行结束后 col 变成 4；第 2、3 行没有重置 col = 1，所以 col <= 3 为 False，内层不再执行。",
+            wrongExplains: {
+              0: "没有把 col = 1 放进外层循环里面重置，第 2 和第 3 行不会进入内层循环。",
+              2: "外层 row += 1 仍然会执行，所以不会无限循环，只是第 2、3 行变成空行。"
+            }
+          },
+          {
+            q: "在双重 while 循环中，col += 1 和 row += 1 分别应该放在哪里？",
+            options: [
+              "两个都放在内层 while 里面",
+              "col += 1 放内层 while 里面；row += 1 放外层 while 里面（对齐内层 while）",
+              "两个都放在外层 while 外面"
+            ],
+            answer: 1,
+            explain: "col 控制每行内的列数，在内层更新；row 控制行数，必须等内层整行印完后在外层更新。",
+            wrongExplains: {
+              0: "如果 row += 1 也放进内层，每印一格 row 就会加 1，行数会算错。",
+              2: "两个都放外面会导致条件不变，直接陷入无限循环。"
+            }
+          },
+          {
+            q: "双重 while 循环中，如果内层循环里的 if 触发了 break，程序接下来会做什么？",
+            options: ["直接结束整个程序（两层都跳出）", "只跳出内层 while，继续执行外层 while 剩下的代码", "重新从第 1 行开始运行"],
+            answer: 1,
+            explain: "break 只跳出最靠近它的那一层循环，因此外层循环仍会继续。",
+            wrongExplains: {
+              0: "单个 break 不会同时跳出两层循环。",
+              2: "break 不会让程序从头重新运行，而是跳出内层后接着往下跑外层。"
+            }
+          },
+          {
+            q: "用双重 while 打印 4 行直角三角形（第 1 行 1 颗星，第 4 行 4 颗星），内层循环条件应该怎么写？",
+            options: ["while col <= 4:", "while col <= row:", "while col < 1:"],
+            answer: 1,
+            explain: "让内层上限跟着外层变量 row 变化（col 从 1 开始，col <= row），第几行就会印几颗星。",
+            wrongExplains: {
+              0: "固定 <= 4 会印出 4×4 的正方形，而不是直角三角形。",
+              2: "col 从 1 开始时，col < 1 一开始就是 False，什么都不会印。"
+            }
+          },
+          {
+            q: "以下哪句话最准确地说明了 nested while 和 nested for 的最大区别？",
+            options: [
+              "nested while 的内层变量需要自己手动重置，nested for 会自动从 range 开头重新跑",
+              "nested while 不能使用 break",
+              "nested while 只能用来打印文字，不能做数学运算"
+            ],
+            answer: 0,
+            explain: "这是学生从 nested for 转到 nested while 时最容易忽略的核心差异。",
+            wrongExplains: {
+              1: "nested while 可以使用 break（且同样只跳出所在的那一层）。",
+              2: "nested while 可以做任何数学运算和逻辑处理。"
+            }
+          }
+        ]
+      },
+      {
+        id: 4,
+        shortTitle: "5. break/continue/pass",
+        title: "单元五：break、continue 与 pass 完整对比",
+        quizRange: "循环流程控制・生活类比：下班打卡 / 跳过讨厌的歌 / 先占个位子",
+        summary: "这三个关键字长得很像，但作用完全不同：break 是「直接撤退」，continue 是「跳过这一圈」，pass 是「占位什么都不做」。",
+        concepts: [
+          {
+            heading: "一张代码看懂三兄弟的区别（for 循环版）",
+            desc: "同样在 i == 3 时触发：break 直接结束整个循环；continue 跳过 3 继续印 4、5；pass 什么都没发生，照样印出 3、4、5。",
+            stuckPoint: "最常把 continue 和 pass 搞混！学生以为 pass 会「跳过这一圈的 print」；其实 pass 是完全透明的空气（占位符），执行完 pass 后后面的 print 依然会照常执行！",
+            code: `# 1. break：遇到 3 直接结束循环
+for i in range(1, 6):
+    if i == 3:
+        break
+    print(i, end=" ")
+print(" <-- break")
+
+# 2. continue：跳过 3，继续后面
+for i in range(1, 6):
+    if i == 3:
+        continue
+    print(i, end=" ")
+print(" <-- continue")
+
+# 3. pass：什么都不做，照常往下印
+for i in range(1, 6):
+    if i == 3:
+        pass
+    print(i, end=" ")
+print(" <-- pass")`,
+            output: `1 2  <-- break
+1 2 4 5  <-- continue
+1 2 3 4 5  <-- pass`
+          },
+          {
+            heading: "while 循环里用 continue 的高危死循环卡点",
+            desc: "在 for 循环里，continue 会自动帮你跳到下一个数字；但在 while 循环里，如果你把 i += 1 放在 continue 后面，它就会被跳过，导致程序死循环！",
+            stuckPoint: "高危卡点！在 while 循环里使用 continue 时，一定要先把 i += 1 写在 if ... continue 的「前面」，否则一旦触发 continue，i 就会卡死在同一个值。",
+            code: `# 正确示范：先 i += 1，再判断 continue
+i = 0
+while i < 5:
+    i += 1
+    if i == 3:
+        continue     # 跳过 3，因为 i 已经加 1 了所以不会死循环
+    print(i, end=" ")`,
+            output: `1 2 4 5 `
+          },
+          {
+            heading: "pass 到底有什么用？（防空缩进报错）",
+            desc: "写代码搭框架时，如果 if 或 for 里面暂时还没想好要写什么，直接留空会报 IndentationError；先放一个 pass 当「占位符」，程序就能顺利跑通。",
+            stuckPoint: "学生常问：既然 pass 什么都不做，那为什么不删掉？因为 Python 规定冒号 : 下面至少要有一行缩进语句，没想好逻辑时只能靠 pass 顶着不报错。",
+            code: `score = 85
+if score >= 80:
+    pass             # 以后再来补「颁发奖状」的代码，先不报错
+else:
+    print("继续加油")
+print("检查完毕")`,
+            output: `检查完毕`
+          }
+        ],
+        traps: [
+          "<strong><code>pass</code> 不会跳过后面的代码！</strong>只有 <code>continue</code> 才会跳过本圈剩下的代码。",
+          "<code>break</code> / <code>continue</code> / <code>pass</code> 后面<strong>都没有小括号</strong>，不要写成 <code>break()</code>。",
+          "在 <code>while</code> 循环中用 <code>continue</code>，<strong>更新变量（如 <code>i += 1</code>）通常要写在 <code>continue</code> 前面</strong>。"
+        ],
+        practices: [
+          {
+            q: "在 for i in range(1, 5): 中，如果 if i == 2: 里面写的是 pass，后面的 print(i, end=\" \") 会输出什么？",
+            options: ["1 3 4", "1 2 3 4", "1"],
+            answer: 1,
+            explain: "pass 什么都不做（只是占位符），不会跳过后面的 print(i)，所以 2 还是会被照常印出来。",
+            wrongExplains: {
+              0: "跳过 2 继续印 3、4 是 continue 的效果，不是 pass。",
+              2: "遇到 2 就结束循环是 break 的效果，不是 pass。"
+            }
+          },
+          {
+            q: "想在循环中「只跳过第 3 圈的打印，但第 4、5 圈照常打印」，应该使用哪个关键字？",
+            options: ["break", "continue", "pass"],
+            answer: 1,
+            explain: "continue 会跳过当前这一圈剩下的代码，直接进入下一圈循环。",
+            wrongExplains: {
+              0: "break 会直接结束整个循环，第 4、5 圈也不会再执行。",
+              2: "pass 什么都不会跳过，第 3 圈的打印照样会执行。"
+            }
+          },
+          {
+            q: "如果 while 循环中把 i += 1 写在了 if i == 2: continue 的后面，当 i 变成 2 时会发生什么？",
+            options: ["正常跳过 2，继续印 3", "i 一直停在 2，陷入无限循环", "报错 SyntaxError"],
+            answer: 1,
+            explain: "每次 i == 2 就触发 continue，跳过后面的 i += 1 直接回到条件判断，i 永远是 2，形成死循环。",
+            wrongExplains: {
+              0: "continue 会跳过它后面剩下的代码，包括写在后面的 i += 1。",
+              2: "语法上合法，不会报 SyntaxError，而是运行时卡死。"
+            }
+          },
+          {
+            q: "以下哪段代码能正确使用「空 if 框架」而不报 IndentationError？",
+            options: [
+              "if x > 0:\n    pass\nprint(\"完成\")",
+              "if x > 0:\nprint(\"完成\")",
+              "if x > 0:\n    break\nprint(\"完成\")"
+            ],
+            answer: 0,
+            explain: "Python 规定冒号下面要有至少一行缩进语句，还没想好逻辑时放 pass 占位就不会报错。",
+            wrongExplains: {
+              1: "if x > 0: 下面没有缩进语句，会直接报错：IndentationError。",
+              2: "不在循环里面的 if 不能使用 break，会直接报错：SyntaxError。"
+            }
+          },
+          {
+            q: "在 for i in range(1, 5): 里，哪一个关键字执行后「只印出 1」就彻底停下来了？",
+            options: [
+              "if i == 2: break",
+              "if i == 2: continue",
+              "if i == 2: pass"
+            ],
+            answer: 0,
+            explain: "i == 1 时正常印出 1；i == 2 时触发 break，立刻结束整个循环，所以只印出 1。",
+            wrongExplains: {
+              1: "continue 只会跳过 2，实际会输出：1 3 4。",
+              2: "pass 什么都不做，实际会输出：1 2 3 4。"
+            }
+          }
+        ]
+      }
+    ];
+
+    let currentUnit = 0;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderNav() {
+      const nav = document.getElementById("unit-nav");
+      nav.innerHTML = "";
+      UNITS.forEach((u, idx) => {
+        const btn = document.createElement("button");
+        const active = idx === currentUnit;
+        btn.className = `px-3.5 py-1.5 rounded-lg text-sm font-semibold transition whitespace-nowrap ${
+          active
+            ? "bg-white text-blue-900 shadow-sm"
+            : "text-blue-100 hover:bg-white/10"
+        }`;
+        btn.textContent = u.shortTitle;
+        btn.onclick = () => {
+          currentUnit = idx;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+        nav.appendChild(btn);
+      });
+    }
+
+    function render() {
+      renderNav();
+      const u = UNITS[currentUnit];
+      const container = document.getElementById("lesson-container");
+
+      container.classList.remove("fade-in");
+      void container.offsetWidth;
+      container.classList.add("fade-in");
+
+      let conceptsHtml = u.concepts.map((c, cIdx) => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-5">
+          <div class="px-5 py-4 border-b border-slate-100">
+            <h3 class="text-lg font-bold text-slate-900">${cIdx + 1}. ${escapeHtml(c.heading)}</h3>
+            <p class="text-slate-600 text-sm mt-1">${escapeHtml(c.desc)}</p>
+            ${c.stuckPoint ? `
+            <div class="mt-3 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5 text-sm text-rose-800 flex items-start gap-2">
+              <span class="shrink-0 font-bold">🚨 学生卡点：</span>
+              <span>${escapeHtml(c.stuckPoint)}</span>
+            </div>` : ""}
+          </div>
+          <div class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-800">
+            <div class="bg-slate-900 text-slate-100 p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-blue-300 uppercase tracking-wider">Python 代码</span>
+              </div>
+              <pre class="code-font text-sm leading-relaxed overflow-x-auto"><code>${escapeHtml(c.code)}</code></pre>
+            </div>
+            <div class="bg-slate-950 text-emerald-400 p-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">运行输出</span>
+                  <button onclick="toggleOutput('out-${u.id}-${cIdx}', this)" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-md transition">
+                    隐藏结果
+                  </button>
+                </div>
+                <pre id="out-${u.id}-${cIdx}" class="code-font text-sm leading-relaxed overflow-x-auto whitespace-pre-wrap">${escapeHtml(c.output)}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      let trapsHtml = u.traps.map(t => `<li class="flex items-start gap-2"><span class="text-amber-600 font-bold">•</span><span>${t}</span></li>`).join("");
+
+      let practicesHtml = u.practices.map((p, pIdx) => {
+        const opts = p.options.map((opt, oIdx) => `
+          <button onclick="checkPractice(${pIdx}, ${oIdx}, ${p.answer})"
+                  id="prac-${pIdx}-opt-${oIdx}"
+                  class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-blue-50 hover:border-blue-400 transition code-font text-sm font-medium whitespace-pre-wrap">
+            ${["A", "B", "C"][oIdx]}. ${escapeHtml(opt)}
+          </button>
+        `).join("");
+        return `
+          <div class="bg-white rounded-xl p-4 border border-indigo-100 shadow-sm">
+            <p class="text-slate-800 font-semibold text-sm mb-2.5 whitespace-pre-wrap"><span class="text-indigo-600 font-bold mr-1">Q${pIdx + 1}.</span>${escapeHtml(p.q)}</p>
+            <div class="grid gap-2 sm:grid-cols-3 mb-2">
+              ${opts}
+            </div>
+            <div id="prac-feedback-${pIdx}" class="hidden text-sm rounded-lg p-3 mt-2"></div>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">${escapeHtml(u.quizRange)}</span>
+          </div>
+          <h2 class="text-2xl font-extrabold text-slate-900 mb-2">${escapeHtml(u.title)}</h2>
+          <p class="text-slate-600">${escapeHtml(u.summary)}</p>
+        </div>
+
+        ${conceptsHtml}
+
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 mb-6">
+          <h3 class="text-base font-bold text-amber-900 mb-2 flex items-center gap-2">
+            <span>⚠️</span> 测验常见陷阱（重点提醒）
+          </h3>
+          <ul class="text-sm text-amber-900 space-y-1.5">
+            ${trapsHtml}
+          </ul>
+        </div>
+
+        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5">
+          <h3 class="text-base font-bold text-indigo-900 mb-3">💡 随堂快问（共 5 题，点击选项立刻看答案）</h3>
+          <div class="space-y-4">
+            ${practicesHtml}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("unit-indicator").textContent = `${currentUnit + 1} / ${UNITS.length}`;
+      document.getElementById("prev-btn").disabled = currentUnit === 0;
+      document.getElementById("next-btn").disabled = currentUnit === UNITS.length - 1;
+    }
+
+    function toggleOutput(id, btn) {
+      const el = document.getElementById(id);
+      if (el.classList.contains("hidden")) {
+        el.classList.remove("hidden");
+        btn.textContent = "隐藏结果";
+      } else {
+        el.classList.add("hidden");
+        btn.textContent = "显示结果";
+      }
+    }
+
+    function checkPractice(pIdx, selected, correct) {
+      const u = UNITS[currentUnit];
+      const p = u.practices[pIdx];
+      const fb = document.getElementById(`prac-feedback-${pIdx}`);
+      const letters = ["A", "B", "C"];
+      [0, 1, 2].forEach(i => {
+        const b = document.getElementById(`prac-${pIdx}-opt-${i}`);
+        b.classList.remove("bg-emerald-100", "border-emerald-500", "text-emerald-900", "bg-red-100", "border-red-400", "text-red-900");
+        if (i === correct) {
+          b.classList.add("bg-emerald-100", "border-emerald-500", "text-emerald-900");
+        } else if (i === selected && selected !== correct) {
+          b.classList.add("bg-red-100", "border-red-400", "text-red-900");
+        }
+      });
+
+      fb.classList.remove("hidden", "bg-emerald-100", "text-emerald-900", "bg-red-100", "text-red-900");
+      if (selected === correct) {
+        fb.classList.add("bg-emerald-100", "text-emerald-900");
+        fb.innerHTML = `<strong>✅ 答对了！</strong> ${escapeHtml(p.explain)}`;
+      } else {
+        fb.classList.add("bg-red-100", "text-red-900");
+        const wrongText = p.options[selected];
+        const rightText = p.options[correct];
+        const whyWrong = (p.wrongExplains && p.wrongExplains[selected])
+          ? p.wrongExplains[selected]
+          : `你选的「${letters[selected]}. ${wrongText}」不符合题意或运行结果有误。`;
+        fb.innerHTML = `
+          <div><strong>❌ 答错了！</strong></div>
+          <div class="mt-1"><strong>为什么错：</strong>${escapeHtml(whyWrong)}</div>
+          <div class="mt-1"><strong>正确答案：</strong>${letters[correct]}. ${escapeHtml(rightText)}</div>
+          <div class="mt-1"><strong>核心解析：</strong>${escapeHtml(p.explain)}</div>
+        `;
+      }
+    }
+
+    function changeUnit(delta) {
+      const next = currentUnit + delta;
+      if (next >= 0 && next < UNITS.length) {
+        currentUnit = next;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    window.onload = function () {
+      render();
+    };
+  </script>
+</body>
+</html>
